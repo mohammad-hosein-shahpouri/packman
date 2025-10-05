@@ -3,12 +3,49 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Src", "Src", "{399CCD38-A831-4E6F-9857-ADF2523A5E6D}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{B47A04BE-17D9-4B83-8A6A-25B01692B0C4}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{C7DD1343-6841-426B-ADF4-A3A7E63908B4}"
+	ProjectSection(SolutionItems) = preProject
+		.editorconfig = .editorconfig
+		.gitignore = .gitignore
+		CHANGELOG.md = CHANGELOG.md
+		README.md = README.md
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PackManCore", "src\PackManCore\PackManCore.csproj", "{4D06BEB9-1002-45A8-9B35-CBD5C92836B0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PackManCtl", "src\PackManCtl\PackManCtl.csproj", "{C67F3CE0-670F-45EC-925B-E3E4E7C6274E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PackManServer", "src\PackManServer\PackManServer.csproj", "{028AEEA9-8917-4A6D-8F42-C4B8E95C19D1}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4D06BEB9-1002-45A8-9B35-CBD5C92836B0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4D06BEB9-1002-45A8-9B35-CBD5C92836B0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4D06BEB9-1002-45A8-9B35-CBD5C92836B0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4D06BEB9-1002-45A8-9B35-CBD5C92836B0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C67F3CE0-670F-45EC-925B-E3E4E7C6274E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C67F3CE0-670F-45EC-925B-E3E4E7C6274E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C67F3CE0-670F-45EC-925B-E3E4E7C6274E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C67F3CE0-670F-45EC-925B-E3E4E7C6274E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{028AEEA9-8917-4A6D-8F42-C4B8E95C19D1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{028AEEA9-8917-4A6D-8F42-C4B8E95C19D1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{028AEEA9-8917-4A6D-8F42-C4B8E95C19D1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{028AEEA9-8917-4A6D-8F42-C4B8E95C19D1}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{4D06BEB9-1002-45A8-9B35-CBD5C92836B0} = {399CCD38-A831-4E6F-9857-ADF2523A5E6D}
+		{C67F3CE0-670F-45EC-925B-E3E4E7C6274E} = {399CCD38-A831-4E6F-9857-ADF2523A5E6D}
+		{028AEEA9-8917-4A6D-8F42-C4B8E95C19D1} = {399CCD38-A831-4E6F-9857-ADF2523A5E6D}
 	EndGlobalSection
 EndGlobal

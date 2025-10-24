@@ -15,11 +15,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <Folder Include="Endpoints\Users\DeleteUser\" />
-        <Folder Include="Endpoints\Users\GetUser\" />
-    </ItemGroup>
-
-    <ItemGroup>
         <ProjectReference Include="..\PackManApplication\PackManApplication.csproj" />
     </ItemGroup>
 

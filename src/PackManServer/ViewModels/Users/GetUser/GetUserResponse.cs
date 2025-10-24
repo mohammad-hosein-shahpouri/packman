@@ -2,4 +2,5 @@
 
 public class GetUserResponse
 {
+    public Guid Id { get; set; }
 }

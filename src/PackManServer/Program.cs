@@ -25,7 +25,7 @@ builder.Services.AddFastEndpoints(opt => opt.Assemblies = AppDomain.CurrentDomai
         //cf.AutoTagPathSegmentIndex = 0;
         cf.ExcludeNonFastEndpoints = true;
         cf.TagCase = TagCase.TitleCase;
-        cf.EnableGetRequestsWithBody = true;
+        cf.EnableGetRequestsWithBody = false;
     }).AddEndpointsApiExplorer();
 
 builder.Services.AddAuthorization();

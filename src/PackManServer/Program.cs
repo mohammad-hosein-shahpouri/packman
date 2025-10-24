@@ -1,41 +1,63 @@
+using System.Text.Json.Serialization;
+using FastEndpoints;
+using FastEndpoints.Swagger;
+using PackManApplication;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+builder.Services
+    .AddPackManApplication(builder.Configuration);
+
+builder.Services.AddHttpContextAccessor();
+
+builder.Services.AddFastEndpoints(opt => opt.Assemblies = AppDomain.CurrentDomain.GetAssemblies())
+    .SwaggerDocument(cf =>
+    {
+        cf.EnableJWTBearerAuth = false;
+        cf.DocumentSettings = settings =>
+        {
+            settings.DocumentName = "v1";
+            settings.Version = "1.0.0";
+
+            settings.UseControllerSummaryAsTagDescription = true;
+        };
+        cf.ShortSchemaNames = true;
+        //cf.AutoTagPathSegmentIndex = 0;
+        cf.ExcludeNonFastEndpoints = true;
+        cf.TagCase = TagCase.TitleCase;
+        cf.EnableGetRequestsWithBody = true;
+    }).AddEndpointsApiExplorer();
+
+builder.Services.AddAuthorization();
+
+builder.Services.AddResponseCompression();
 
 var app = builder.Build();
-
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+if (IsProduction)
 {
-    app.MapOpenApi();
+    app.UseHttpsRedirection();
+    app.UseHsts();
 }
+app.UseRouting();
+//app.UseAuthentication();
+//app.UseAuthorization();
+app.UseResponseCompression();
 
-app.UseHttpsRedirection();
-
-var summaries = new[]
+app.UseFastEndpoints(c =>
 {
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
+    c.Endpoints.RoutePrefix = "api";
+    c.Serializer.Options.ReferenceHandler = ReferenceHandler.IgnoreCycles;
+    c.Serializer.Options.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
+    //c.Errors.ResponseBuilder = (failures, ctx, statusCode) =>
+    //{
+    //    var response = ApiResponse.InvalidData(failures);
+    //    ctx.Response.StatusCode = (int)response.Status;
+    //    return response;
+    //};
 
-app.MapGet("/weatherforecast", () =>
-{
-    var forecast =  Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
-})
-.WithName("GetWeatherForecast");
+    //c.AddSystemProcessors(app.Configuration);
+});
 
+if (IsDevelopment) app.UseSwaggerGen();
 app.Run();
-
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}

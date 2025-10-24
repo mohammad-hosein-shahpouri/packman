@@ -9,7 +9,8 @@ public class RoleClaim : IdentityRoleClaim<Guid>, IEntityTypeConfiguration<RoleC
     public void Configure(EntityTypeBuilder<RoleClaim> builder)
     {
         builder.ToTable("RoleClaims")
-            .Property(p => p.Id).ValueGeneratedOnAdd();
+            .Property(p => p.Id)
+            .ValueGeneratedOnAdd();
 
         builder.HasOne(roleClaim => roleClaim.Role)
             .WithMany(claim => claim.Claims)

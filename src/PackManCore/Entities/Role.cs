@@ -11,7 +11,6 @@ public class Role : IdentityRole<Guid>, IEntityTypeConfiguration<Role>
     public void Configure(EntityTypeBuilder<Role> builder)
     {
         builder.Property(p => p.Id)
-            .HasDefaultValue(Guid.CreateVersion7())
             .ValueGeneratedOnAdd();
 
         builder.ToTable($"{this.GetType().Name}s");

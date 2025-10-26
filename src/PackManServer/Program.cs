@@ -1,10 +1,12 @@
 using System.Text.Json.Serialization;
 using FastEndpoints.Swagger;
 using PackManApplication;
+using PackManCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services
+    .AddPackManCore(builder.Configuration)
     .AddPackManApplication(builder.Configuration);
 
 builder.Services.AddHttpContextAccessor();

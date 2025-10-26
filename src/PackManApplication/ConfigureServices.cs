@@ -36,6 +36,7 @@ public static class ConfigureServices
             .AddPostgres(configuration)
             .AddRedis(configuration)
             .AddMapster()
+            .AddServices()
             .AddManagers();
 
         return services;
@@ -43,8 +44,15 @@ public static class ConfigureServices
 
     private static IServiceCollection AddManagers(this IServiceCollection services)
     {
-        services.AddScoped<IUserManager, UserManager>();
+        services.AddScoped<IUserManager, UserManager>()
+            .AddScoped<IAccountManager, AccountManager>();
+        return services;
+    }
+
+    private static IServiceCollection AddServices(this IServiceCollection services)
+    {
         services.AddTransient<ICurrentUserServices, CurrentUserServices>();
+        services.AddSingleton<ITokenServices, TokenServices>();
         return services;
     }
 

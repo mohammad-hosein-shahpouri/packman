@@ -1,20 +1,19 @@
-﻿using FastEndpoints;
-using PackManCore.Common;
-using PackManServer.ViewModels.Users.GetUserList;
+﻿using PackManCore.ViewModels.Users.GetUserList;
 
 namespace PackManServer.Endpoints.Users.GetUserList;
 
-public class GetUserListEndpoint : Endpoint<GetUserListRequest, ApiResponse<IEnumerable<GetUserListResponse>>>
+public class GetUserListEndpoint : EndpointWithoutRequest<ApiResponse<IEnumerable<GetUserListResponse>>>
 {
     public override void Configure()
     {
         Get("/");
         Group<UsersGroup>();
-        //base.Configure();
     }
 
-    public override Task HandleAsync(GetUserListRequest req, CancellationToken ct)
+    public override Task<ApiResponse<IEnumerable<GetUserListResponse>>> ExecuteAsync(CancellationToken ct)
     {
-        return base.HandleAsync(req, ct);
+        var userManager = Resolve<IUserManager>();
+        var result = userManager.GetUserListAsync(ct);
+        return result;
     }
 }

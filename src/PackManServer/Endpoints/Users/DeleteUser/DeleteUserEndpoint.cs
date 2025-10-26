@@ -1,20 +1,19 @@
-﻿using FastEndpoints;
-using PackManCore.Common;
-using PackManServer.ViewModels.Users.DeleteUser;
+﻿using PackManCore.ViewModels.Users.DeleteUser;
 
 namespace PackManServer.Endpoints.Users.DeleteUser;
 
-public class DeleteUserEndpoint : Endpoint<DeleteUserRequest, ApiResponse<DeleteUserResponse>>
+public class DeleteUserEndpoint : Endpoint<DeleteUserRequest, ApiResponse<Guid>>
 {
     public override void Configure()
     {
         Delete("/{Id}");
         Group<UsersGroup>();
-        //base.Configure();
     }
 
-    public override Task HandleAsync(DeleteUserRequest req, CancellationToken ct)
+    public override Task<ApiResponse<Guid>> ExecuteAsync(DeleteUserRequest req, CancellationToken ct)
     {
-        return base.HandleAsync(req, ct);
+        var userManager = Resolve<IUserManager>();
+        var result = userManager.DeleteUserAsync(req, ct);
+        return result;
     }
 }

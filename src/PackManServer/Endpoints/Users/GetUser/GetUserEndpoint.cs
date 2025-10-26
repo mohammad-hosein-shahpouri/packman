@@ -1,6 +1,4 @@
-﻿using FastEndpoints;
-using PackManCore.Common;
-using PackManServer.ViewModels.Users.GetUser;
+﻿using PackManCore.ViewModels.Users.GetUser;
 
 namespace PackManServer.Endpoints.Users.GetUser;
 
@@ -10,11 +8,12 @@ public class GetUserEndpoint : Endpoint<GetUserRequest, ApiResponse<GetUserRespo
     {
         Get("/{Id}");
         Group<UsersGroup>();
-        //base.Configure();
     }
 
-    public override Task HandleAsync(GetUserRequest req, CancellationToken ct)
+    public override Task<ApiResponse<GetUserResponse>> ExecuteAsync(GetUserRequest req, CancellationToken ct)
     {
-        return base.HandleAsync(req, ct);
+        var userManager = Resolve<IUserManager>();
+        var response = userManager.GetUserAsync(req, ct);
+        return response;
     }
 }

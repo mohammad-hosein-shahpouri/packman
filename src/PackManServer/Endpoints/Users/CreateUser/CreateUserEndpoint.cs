@@ -1,20 +1,19 @@
-﻿using FastEndpoints;
-using PackManCore.Common;
-using PackManServer.ViewModels.Users.CreateUser;
+﻿using PackManCore.ViewModels.Users.CreateUser;
 
 namespace PackManServer.Endpoints.Users.CreateUser;
 
-public class CreateUserEndpoint : Endpoint<CreateUserRequest, ApiResponse<CreateUserResponse>>
+public class CreateUserEndpoint : Endpoint<CreateUserRequest, ApiResponse<Guid>>
 {
     public override void Configure()
     {
         Post("/");
         Group<UsersGroup>();
-        //base.Configure();
     }
 
-    public override Task HandleAsync(CreateUserRequest req, CancellationToken ct)
+    public override async Task HandleAsync(CreateUserRequest req, CancellationToken ct)
     {
-        return base.HandleAsync(req, ct);
+        var userManager = Resolve<IUserManager>();
+        var result = await userManager.CreateUserAsync(req, ct);
+        await Send.ResponseAsync(result, cancellation: ct);
     }
 }

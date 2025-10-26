@@ -1,4 +1,4 @@
-﻿namespace PackManServer.ViewModels.Users.DeleteUser;
+﻿namespace PackManCore.ViewModels.Users.DeleteUser;
 
 public class DeleteUserRequest
 {

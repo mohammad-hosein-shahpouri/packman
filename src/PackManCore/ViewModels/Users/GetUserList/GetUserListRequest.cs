@@ -1,4 +1,4 @@
-﻿namespace PackManServer.ViewModels.Users.GetUserList;
+﻿namespace PackManCore.ViewModels.Users.GetUserList;
 
 public class GetUserListRequest
 {

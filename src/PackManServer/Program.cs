@@ -1,5 +1,4 @@
 using System.Text.Json.Serialization;
-using FastEndpoints;
 using FastEndpoints.Swagger;
 using PackManApplication;
 
@@ -44,19 +43,23 @@ app.UseRouting();
 //app.UseAuthorization();
 app.UseResponseCompression();
 
-app.UseFastEndpoints(c =>
+app.UseFastEndpoints(static c =>
 {
     c.Endpoints.RoutePrefix = "api";
     c.Serializer.Options.ReferenceHandler = ReferenceHandler.IgnoreCycles;
     c.Serializer.Options.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
-    //c.Errors.ResponseBuilder = (failures, ctx, statusCode) =>
-    //{
-    //    var response = ApiResponse.InvalidData(failures);
-    //    ctx.Response.StatusCode = (int)response.Status;
-    //    return response;
-    //};
+    c.Errors.ResponseBuilder = (failures, ctx, statusCode) =>
+    {
+        var response = ApiResponse.InvalidData(failures);
+        ctx.Response.StatusCode = (int)response.Status;
+        return response;
+    };
 
-    //c.AddSystemProcessors(app.Configuration);
+    c.Endpoints.GlobalResponseModifier = static (resp, ctx) =>
+    {
+        if (ctx is ApiResponse response)
+            resp.Response.StatusCode = (int)response.Status;
+    };
 });
 
 if (IsDevelopment) app.UseSwaggerGen();

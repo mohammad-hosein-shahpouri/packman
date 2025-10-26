@@ -1,4 +1,4 @@
-﻿namespace PackManServer.ViewModels.Users.GetPaginatedUserList;
+﻿namespace PackManCore.ViewModels.Users.GetPaginatedUserList;
 
 public class GetPaginatedUserListRequest
 {

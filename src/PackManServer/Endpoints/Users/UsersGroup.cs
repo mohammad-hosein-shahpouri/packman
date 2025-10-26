@@ -1,6 +1,4 @@
-﻿using FastEndpoints;
-
-namespace PackManServer.Endpoints.Users;
+﻿namespace PackManServer.Endpoints.Users;
 
 public class UsersGroup : Group
 {
@@ -13,6 +11,7 @@ public class UsersGroup : Group
     {
         Configure(GroupName, _ =>
         {
+            _.AllowAnonymous();
         });
     }
 }

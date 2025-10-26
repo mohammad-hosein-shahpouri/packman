@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using PackManCore.Entities;
+using PackManCore.ViewModels.Users.CreateUser;
 
 namespace PackManApplication.Managers;
 
@@ -19,21 +19,19 @@ public class UserManager(IApplicationDbContext dbContext,
         logger), IUserManager
 
 {
-    //public async Task<ApiResponse<int>> CreateUserAsync(CreateUserRequest request, CancellationToken cancellationToken = default)
-    //{
-    //    throw new NotImplementedException();
-    //    //try
-    //    //{
-    //    //    var user = request.Adapt<User>();
-    //    //    user.Roles = new List<UserRole> { new() { RoleId = request.RoleId } };
+    public async Task<ApiResponse<Guid>> CreateUserAsync(CreateUserRequest request, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            var user = request.Adapt<User>();
 
-    //    //    var result = await base.CreateAsync(user, user.UserName!);
-    //    //    return !result.Succeeded ? ApiResponse.Failure<int>(result.Errors) : ApiResponse.Success(user.Id);
-    //    //}
-    //    //catch (Exception e)
-    //    //{
-    //    //    Logger.LogError(e, e.Message);
-    //    //    return ApiResponse.Error<int>(e);
-    //    //}
-    //}
+            var result = await base.CreateAsync(user, user.UserName!);
+            return result.Succeeded ? ApiResponse.Success(user.Id) : ApiResponse.Failure<Guid>(result.Errors);
+        }
+        catch (Exception e)
+        {
+            Logger.LogError(e, e.Message);
+            return ApiResponse.Error<Guid>(e);
+        }
+    }
 }

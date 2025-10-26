@@ -1,20 +1,17 @@
-﻿using FastEndpoints;
-using PackManCore.Common;
-using PackManServer.ViewModels.Users.UpdateUser;
+﻿using PackManCore.ViewModels.Users.UpdateUser;
 
 namespace PackManServer.Endpoints.Users.UpdateUser;
 
-public class UpdateUserEndpoint : Endpoint<UpdateUserRequest, ApiResponse<UpdateUserResponse>>
+public class UpdateUserEndpoint : Endpoint<UpdateUserRequest, ApiResponse<Guid>>
 {
     public override void Configure()
     {
         Put("/{Id}");
         Group<UsersGroup>();
-        //base.Configure();
     }
 
-    public override Task HandleAsync(UpdateUserRequest req, CancellationToken ct)
+    public override Task<ApiResponse<Guid>> ExecuteAsync(UpdateUserRequest req, CancellationToken ct)
     {
-        return base.HandleAsync(req, ct);
+        return base.ExecuteAsync(req, ct);
     }
 }

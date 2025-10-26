@@ -38,7 +38,7 @@ public class UserManager(IApplicationDbContext dbContext,
         }
     }
 
-    public async Task<ApiResponse<Guid>> DeleteUserAsync(DeleteUserRequest request, CancellationToken cancellationToken = default)
+    public async Task<ApiResponse> DeleteUserAsync(DeleteUserRequest request, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -89,6 +89,26 @@ public class UserManager(IApplicationDbContext dbContext,
         {
             Logger.LogError(e, e.Message);
             return ApiResponse.Error<GetUserResponse>(e);
+        }
+    }
+
+    public async Task<ApiResponse> UpdateUserAsync(GetUserResponse request, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            var user = await Users
+                .FirstOrDefaultAsync(f => f.Id == request.Id, cancellationToken);
+            if (user is null)
+                return ApiResponse.NotFound();
+
+            request.Adapt(user);
+            var result = await base.UpdateAsync(user);
+            return result.Succeeded ? ApiResponse.Success() : ApiResponse.Failure(result.Errors);
+        }
+        catch (Exception e)
+        {
+            Logger.LogError(e, e.Message);
+            return ApiResponse.Error(e);
         }
     }
 }

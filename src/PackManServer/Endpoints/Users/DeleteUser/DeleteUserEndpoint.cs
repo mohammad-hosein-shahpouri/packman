@@ -2,7 +2,7 @@
 
 namespace PackManServer.Endpoints.Users.DeleteUser;
 
-public class DeleteUserEndpoint : Endpoint<DeleteUserRequest, ApiResponse<Guid>>
+public class DeleteUserEndpoint : Endpoint<DeleteUserRequest, ApiResponse>
 {
     public override void Configure()
     {
@@ -10,7 +10,7 @@ public class DeleteUserEndpoint : Endpoint<DeleteUserRequest, ApiResponse<Guid>>
         Group<UsersGroup>();
     }
 
-    public override Task<ApiResponse<Guid>> ExecuteAsync(DeleteUserRequest req, CancellationToken ct)
+    public override Task<ApiResponse> ExecuteAsync(DeleteUserRequest req, CancellationToken ct)
     {
         var userManager = Resolve<IUserManager>();
         var result = userManager.DeleteUserAsync(req, ct);

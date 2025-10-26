@@ -21,7 +21,6 @@ builder.Services.AddFastEndpoints(opt => opt.Assemblies = AppDomain.CurrentDomai
             settings.UseControllerSummaryAsTagDescription = true;
         };
         cf.ShortSchemaNames = true;
-        //cf.AutoTagPathSegmentIndex = 0;
         cf.ExcludeNonFastEndpoints = true;
         cf.TagCase = TagCase.TitleCase;
         cf.EnableGetRequestsWithBody = false;

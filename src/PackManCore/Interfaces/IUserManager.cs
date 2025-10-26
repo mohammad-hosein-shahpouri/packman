@@ -9,7 +9,11 @@ namespace PackManCore.Interfaces;
 public interface IUserManager
 {
     Task<ApiResponse<Guid>> CreateUserAsync(CreateUserRequest request, CancellationToken cancellationToken = default);
-    Task<ApiResponse<Guid>> DeleteUserAsync(DeleteUserRequest request, CancellationToken cancellationToken = default);
+
+    Task<ApiResponse> DeleteUserAsync(DeleteUserRequest request, CancellationToken cancellationToken = default);
+
     Task<ApiResponse<GetUserResponse>> GetUserAsync(GetUserRequest request, CancellationToken cancellationToken = default);
+
     Task<ApiResponse<IEnumerable<GetUserListResponse>>> GetUserListAsync(CancellationToken cancellationToken = default);
+    Task<ApiResponse> UpdateUserAsync(GetUserResponse request, CancellationToken cancellationToken = default);
 }

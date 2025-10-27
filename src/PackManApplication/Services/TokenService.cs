@@ -1,12 +1,11 @@
 ﻿using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
 
 namespace PackManApplication.Services;
 
-public class TokenServices(IOptions<PackManCore.Options.TokenOptions> options) : ITokenServices
+public class TokenService(IOptions<PackManCore.Options.TokenOptions> options) : ITokenService
 {
     private readonly PackManCore.Options.TokenOptions options = options.Value;
 

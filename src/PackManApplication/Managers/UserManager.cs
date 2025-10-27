@@ -1,7 +1,4 @@
-﻿using Microsoft.AspNetCore.Identity;
-using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
-using PackManCore.ViewModels.Users.CreateUser;
+﻿using PackManCore.ViewModels.Users.CreateUser;
 using PackManCore.ViewModels.Users.DeleteUser;
 using PackManCore.ViewModels.Users.GetUser;
 using PackManCore.ViewModels.Users.GetUserList;
@@ -18,7 +15,7 @@ public class UserManager(IApplicationDbContext dbContext,
     IServiceProvider services,
     IUserStore<User> userStore,
     IEnumerable<IUserValidator<User>> userValidators,
-    ICurrentUserServices currentUserService) : UserManager<User>(userStore, options, passwordHasher, userValidators, passwordValidators, keyNormalizer, errors, services,
+    ICurrentUserService currentUserService) : UserManager<User>(userStore, options, passwordHasher, userValidators, passwordValidators, keyNormalizer, errors, services,
         logger), IUserManager
 
 {
@@ -51,7 +48,7 @@ public class UserManager(IApplicationDbContext dbContext,
         }
         catch (Exception e)
         {
-            Logger.LogError(e, e.Message);
+            logger.LogError(e, e.Message);
             return ApiResponse.Error<Guid>(e);
         }
     }
@@ -68,7 +65,7 @@ public class UserManager(IApplicationDbContext dbContext,
         }
         catch (Exception e)
         {
-            Logger.LogError(e, e.Message);
+            logger.LogError(e, e.Message);
             return ApiResponse.Error<IEnumerable<GetUserListResponse>>(e);
         }
     }
@@ -87,7 +84,7 @@ public class UserManager(IApplicationDbContext dbContext,
         }
         catch (Exception e)
         {
-            Logger.LogError(e, e.Message);
+            logger.LogError(e, e.Message);
             return ApiResponse.Error<GetUserResponse>(e);
         }
     }
@@ -107,7 +104,7 @@ public class UserManager(IApplicationDbContext dbContext,
         }
         catch (Exception e)
         {
-            Logger.LogError(e, e.Message);
+            logger.LogError(e, e.Message);
             return ApiResponse.Error(e);
         }
     }

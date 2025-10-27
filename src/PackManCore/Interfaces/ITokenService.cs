@@ -2,7 +2,7 @@
 
 namespace PackManCore.Interfaces;
 
-public interface ITokenServices
+public interface ITokenService
 {
     string GenerateJwtToken(User user);
 }

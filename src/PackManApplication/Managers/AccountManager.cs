@@ -1,13 +1,14 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using PackManCore.ViewModels.Accounts.GetCurrentUser;
 using PackManCore.ViewModels.Accounts.Login;
-using StackExchange.Redis;
 
 namespace PackManApplication.Managers;
 
 public class AccountManager(IApplicationDbContext dbContext,
     IDatabase cacheDbContext,
     IPasswordHasher<User> passwordHasher,
-    ITokenServices tokenServices
+    ITokenService tokenServices,
+    ICurrentUserService currentUserService,
+    ILogger<AccountManager> logger
     ) : IAccountManager
 {
     public async Task<ApiResponse<LoginResponse>> LoginAsync(LoginRequest request, CancellationToken cancellationToken)
@@ -49,7 +50,37 @@ public class AccountManager(IApplicationDbContext dbContext,
         }
         catch (Exception e)
         {
-            throw;
+            logger.LogError(e, e.Message);
+            return ApiResponse.Error<LoginResponse>(e);
+        }
+    }
+
+    public async Task<ApiResponse<GetCurrentUserResponse>> GetCurrentUser(CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            string cacheKey = $"UserInfo:{currentUserService.UserId}";
+            var cacheResult = await cacheDbContext.StringGetAsync(cacheKey);
+            if (cacheResult.HasValue)
+            {
+                var cachedUser = JsonSerializer.Deserialize<GetCurrentUserResponse>(cacheResult!);
+                return ApiResponse.Success(cachedUser!);
+            }
+
+            var user = await dbContext.Set<User>()
+                .AsNoTracking()
+                .AsSplitQuery()
+                .ProjectToType<GetCurrentUserResponse>()
+                .FirstAsync(f => f.Id == currentUserService.UserId, cancellationToken);
+
+            await cacheDbContext.StringSetAsync(cacheKey, JsonSerializer.Serialize(user), TimeSpan.FromDays(1));
+
+            return ApiResponse.Success(user);
+        }
+        catch (Exception e)
+        {
+            logger.LogError(e, e.Message);
+            return ApiResponse.Error<GetCurrentUserResponse>(e);
         }
     }
 }

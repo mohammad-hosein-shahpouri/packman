@@ -8,6 +8,7 @@ public class LoginEndpoint : Endpoint<LoginRequest, ApiResponse<LoginResponse>>
     {
         Post("/login");
         Group<AccountsGroup>();
+        AllowAnonymous();
     }
 
     public override Task<ApiResponse<LoginResponse>> ExecuteAsync(LoginRequest req, CancellationToken ct)

@@ -8,7 +8,6 @@ public class AccountsGroup : Group
     {
         Configure(GroupName, _ =>
         {
-            _.AllowAnonymous();
         });
     }
 }

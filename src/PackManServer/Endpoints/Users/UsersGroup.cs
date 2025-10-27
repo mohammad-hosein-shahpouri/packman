@@ -11,7 +11,6 @@ public class UsersGroup : Group
     {
         Configure(GroupName, _ =>
         {
-            _.AllowAnonymous();
         });
     }
 }

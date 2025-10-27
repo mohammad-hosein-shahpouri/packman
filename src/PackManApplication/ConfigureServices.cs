@@ -1,10 +1,12 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using System.Security.Claims;
+using System.Text;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.IdentityModel.Tokens;
 using PackManApplication.Managers;
 using PackManApplication.Persistence;
 using PackManApplication.Services;
-using StackExchange.Redis;
 
 namespace PackManApplication;
 
@@ -32,6 +34,51 @@ public static class ConfigureServices
         }).AddDefaultTokenProviders()
        .AddEntityFrameworkStores<ApplicationDbContext>();
 
+        services.AddAuthentication(options =>
+        {
+            options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+            options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+            options.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
+        }).AddJwtBearer(options =>
+        {
+            var secretKey = Encoding.UTF8.GetBytes(configuration.GetValue<string>("Authentication:Token:SecretKey")!);
+            // var encryptionkey = Encoding.UTF8.GetBytes(configuration.GetValue<string>("Auth:JwtBearer:EncryptionKey"));
+
+            var validationParameters = new TokenValidationParameters
+            {
+                ClockSkew = TimeSpan.Zero, // default: 5 min
+                RequireSignedTokens = true,
+
+                ValidateIssuerSigningKey = true,
+                IssuerSigningKey = new SymmetricSecurityKey(secretKey),
+
+                RequireExpirationTime = false,
+                ValidateLifetime = false,
+
+                ValidAudience = configuration.GetValue<string>("Authentication:Token:Audience"),
+                ValidIssuer = configuration.GetValue<string>("Authentication:Token:Issuer"),
+
+                SaveSigninToken = true,
+                //  TokenDecryptionKey = new SymmetricSecurityKey(encryptionkey),
+
+                NameClaimType = ClaimTypes.Name,
+            };
+
+            options.RequireHttpsMetadata = false;
+            options.SaveToken = true;
+            options.TokenValidationParameters = validationParameters;
+            options.Events = new JwtBearerEvents
+            {
+                OnMessageReceived = context =>
+                {
+                    context.Token = context.Request.Headers.Authorization;
+                    return Task.CompletedTask;
+                },
+            };
+        });
+
+        services.AddAuthorization();
+
         services
             .AddPostgres(configuration)
             .AddRedis(configuration)
@@ -51,8 +98,8 @@ public static class ConfigureServices
 
     private static IServiceCollection AddServices(this IServiceCollection services)
     {
-        services.AddTransient<ICurrentUserServices, CurrentUserServices>();
-        services.AddSingleton<ITokenServices, TokenServices>();
+        services.AddTransient<ICurrentUserService, CurrentUserService>();
+        services.AddSingleton<ITokenService, TokenService>();
         return services;
     }
 

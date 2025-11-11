@@ -40,8 +40,8 @@ if (IsProduction)
     app.UseHsts();
 }
 app.UseRouting();
-//app.UseAuthentication();
-//app.UseAuthorization();
+app.UseAuthentication();
+app.UseAuthorization();
 app.UseResponseCompression();
 
 app.UseFastEndpoints(static c =>

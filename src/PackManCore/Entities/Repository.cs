@@ -7,7 +7,7 @@ public record Repository : BaseEntity, IEntityTypeConfiguration<Repository>
 
     public bool IsFlat { get; set; }
 
-    public IEnumerable<Distribution> Distributions { get; set; } = [];
+    public virtual ICollection<Distribution> Distributions { get; set; } = [];
 
     public void Configure(EntityTypeBuilder<Repository> builder)
     {

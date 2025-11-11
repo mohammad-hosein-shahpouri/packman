@@ -1,0 +1,16 @@
+﻿namespace PackManServer.Endpoints.Repositories;
+
+public class RepositoriesGroup : Group
+{
+    private const string GroupName = "Repositories";
+
+    /// <summary>
+    /// the constructor
+    /// </summary>
+    public RepositoriesGroup()
+    {
+        Configure(GroupName, _ =>
+        {
+        });
+    }
+}

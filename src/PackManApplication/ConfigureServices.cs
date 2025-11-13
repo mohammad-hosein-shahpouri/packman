@@ -93,7 +93,8 @@ public static class ConfigureServices
     {
         services.AddScoped<IUserManager, UserManager>()
             .AddScoped<IAccountManager, AccountManager>()
-            .AddScoped<IRepositoryManager, RepositoryManager>();
+            .AddScoped<IRepositoryManager, RepositoryManager>()
+            .AddScoped<IStorageClassManager, StorageClassManager>();
 
         return services;
     }

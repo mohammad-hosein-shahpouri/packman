@@ -5,8 +5,7 @@ using PackManCore.ViewModels.Users.GetUserList;
 
 namespace PackManApplication.Managers;
 
-public class UserManager(IApplicationDbContext dbContext,
-    IdentityErrorDescriber errors,
+public class UserManager(IdentityErrorDescriber errors,
     ILookupNormalizer keyNormalizer,
     ILogger<UserManager> logger,
     IOptions<IdentityOptions> options,
@@ -14,8 +13,7 @@ public class UserManager(IApplicationDbContext dbContext,
     IEnumerable<IPasswordValidator<User>> passwordValidators,
     IServiceProvider services,
     IUserStore<User> userStore,
-    IEnumerable<IUserValidator<User>> userValidators,
-    ICurrentUserService currentUserService) : UserManager<User>(userStore, options, passwordHasher, userValidators, passwordValidators, keyNormalizer, errors, services,
+    IEnumerable<IUserValidator<User>> userValidators) : UserManager<User>(userStore, options, passwordHasher, userValidators, passwordValidators, keyNormalizer, errors, services,
         logger), IUserManager
 
 {

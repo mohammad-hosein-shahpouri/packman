@@ -205,6 +205,30 @@ namespace PackManApplication.Migrations
                     b.ToTable("Distribution");
                 });
 
+            modelBuilder.Entity("PackManCore.Entities.Metadata", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Path")
+                        .IsRequired()
+                        .IsUnicode(false)
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("RepositoryId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RepositoryId");
+
+                    b.HasIndex("Path", "RepositoryId")
+                        .IsUnique();
+
+                    b.ToTable("Metadata");
+                });
+
             modelBuilder.Entity("PackManCore.Entities.Repository", b =>
                 {
                     b.Property<Guid>("Id")
@@ -214,19 +238,30 @@ namespace PackManApplication.Migrations
                     b.Property<bool>("IsFlat")
                         .HasColumnType("boolean");
 
+                    b.Property<bool>("IsPublic")
+                        .HasColumnType("boolean");
+
                     b.Property<string>("Name")
                         .IsRequired()
+                        .HasMaxLength(32)
                         .IsUnicode(false)
-                        .HasColumnType("text");
+                        .HasColumnType("character varying(32)");
 
                     b.Property<string>("RemoteUrl")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(64)
+                        .IsUnicode(false)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<Guid>("StorageClassId")
+                        .HasColumnType("uuid");
 
                     b.HasKey("Id");
 
                     b.HasIndex("Name")
                         .IsUnique();
+
+                    b.HasIndex("StorageClassId");
 
                     b.ToTable("Repository");
                 });
@@ -287,6 +322,34 @@ namespace PackManApplication.Migrations
                     b.HasIndex("RoleId");
 
                     b.ToTable("RoleClaims", (string)null);
+                });
+
+            modelBuilder.Entity("PackManCore.Entities.StorageClass", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<byte>("Kind")
+                        .HasColumnType("smallint");
+
+                    b.Property<string>("LocalDataDirectory")
+                        .HasMaxLength(64)
+                        .IsUnicode(false)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .IsUnicode(false)
+                        .HasColumnType("character varying(32)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("StorageClass");
                 });
 
             modelBuilder.Entity("PackManCore.Entities.User", b =>
@@ -450,6 +513,28 @@ namespace PackManApplication.Migrations
                     b.Navigation("Repository");
                 });
 
+            modelBuilder.Entity("PackManCore.Entities.Metadata", b =>
+                {
+                    b.HasOne("PackManCore.Entities.Repository", "Repository")
+                        .WithMany()
+                        .HasForeignKey("RepositoryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Repository");
+                });
+
+            modelBuilder.Entity("PackManCore.Entities.Repository", b =>
+                {
+                    b.HasOne("PackManCore.Entities.StorageClass", "StorageClass")
+                        .WithMany("Repositories")
+                        .HasForeignKey("StorageClassId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("StorageClass");
+                });
+
             modelBuilder.Entity("PackManCore.Entities.RoleClaim", b =>
                 {
                     b.HasOne("PackManCore.Entities.Role", "Role")
@@ -511,6 +596,11 @@ namespace PackManApplication.Migrations
                     b.Navigation("Claims");
 
                     b.Navigation("Users");
+                });
+
+            modelBuilder.Entity("PackManCore.Entities.StorageClass", b =>
+                {
+                    b.Navigation("Repositories");
                 });
 
             modelBuilder.Entity("PackManCore.Entities.User", b =>

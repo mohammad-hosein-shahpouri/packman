@@ -2,7 +2,7 @@
 
 public class RoleClaim : IdentityRoleClaim<Guid>, IEntityTypeConfiguration<RoleClaim>
 {
-    public Guid Id { get; set; }
+    public new Guid Id { get; set; }
     public DateTime CreatedOn { get; set; } = DateTime.Now;
     public Role? Role { get; set; }
 

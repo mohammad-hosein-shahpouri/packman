@@ -6,4 +6,5 @@ public record GetRepositoryResponse
     public required string Name { get; set; }
     public required string RemoteUrl { get; set; }
     public bool IsFlat { get; set; }
+    public bool IsPublic { get; set; }
 }

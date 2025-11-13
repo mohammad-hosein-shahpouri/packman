@@ -10,6 +10,8 @@ public record Repository : BaseEntity, IEntityTypeConfiguration<Repository>
     public Guid StorageClassId { get; set; }
 
     public virtual required StorageClass StorageClass { get; set; }
+    public virtual ICollection<Metadata> Metadatas { get; set; } = [];
+    public virtual ICollection<CleanupPolicy> CleanupPolicies { get; set; } = [];
     public virtual ICollection<Distribution> Distributions { get; set; } = [];
 
     public void Configure(EntityTypeBuilder<Repository> builder)

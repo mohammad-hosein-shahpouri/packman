@@ -7,4 +7,6 @@ public record BaseEntity
     /// Using Version 7 since it's indexable
     /// </summary>
     public Guid Id { get; set; } = Guid.CreateVersion7();
+
+    public DateTime CreatedOn { get; set; } = DateTime.Now;
 }

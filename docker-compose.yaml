@@ -1,0 +1,64 @@
+services:
+  redis:
+    container_name: redis
+    image: redis:8.2.2-bookworm
+    command: ["redis-server", "--save", "60", "1", "--loglevel", "warning"]
+    ports:  
+      - published: 6379
+        target: 6379
+    environment:
+      TZ: Asia/Tehran
+      REDIS_PASSWORD: redis
+    stdin_open: true
+    restart: always
+    tty: true
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - packman-network
+
+  postgres:
+    container_name: postgres
+    image: postgres:17.6-trixie
+    ports:
+      - published: 6379
+        target: 6379
+    environment:
+      TZ: Asia/Tehran
+      POSTGRES_DB: packman
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    stdin_open: true
+    restart: always
+    tty: true
+    volumes:
+      - postgresql-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d packman"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - packman-network
+
+volumes:
+  redis-data:
+    name: redis-data
+  postgresql-data:
+    name: postgresql-data
+
+networks:
+  packman-network:
+    name: packman-network
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.1.1.0/24
+          gateway: 10.1.1.1          

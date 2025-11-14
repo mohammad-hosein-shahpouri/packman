@@ -1,6 +1,6 @@
 ﻿namespace PackManCore.Entities.BaseEntities;
 
-public record BaseEntity : IEntityTypeConfiguration<BaseEntity>
+public record BaseEntity
 {
     /// <summary>
     /// A Version 7 Guid as primary key.
@@ -8,8 +8,5 @@ public record BaseEntity : IEntityTypeConfiguration<BaseEntity>
     /// </summary>
     public Guid Id { get; set; } = Guid.CreateVersion7();
 
-    public void Configure(EntityTypeBuilder<BaseEntity> builder)
-    {
-        builder.HasKey(e => e.Id);
-    }
+    public DateTime CreatedOn { get; set; } = DateTime.Now;
 }

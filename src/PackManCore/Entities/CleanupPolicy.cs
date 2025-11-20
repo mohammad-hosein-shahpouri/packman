@@ -7,7 +7,8 @@ public record CleanupPolicy : BaseEntity, IEntityTypeConfiguration<CleanupPolicy
     public int? ComponentsOlderThan { get; set; }
     public int? ComponentsUsedMoreThan { get; set; }
     public Guid RepositoryId { get; set; }
-    public required Repository Repository { get; set; }
+    public Repository Repository { get; set; } = default!;
+
     public void Configure(EntityTypeBuilder<CleanupPolicy> builder)
     {
         builder.HasIndex(i => i.Name)

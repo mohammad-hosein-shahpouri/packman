@@ -1,4 +1,5 @@
 ﻿namespace PackManCore.Entities;
+
 public record Distribution : BaseEntity, IEntityTypeConfiguration<Distribution>
 {
     public string Name { get; set; } = default!;
@@ -6,7 +7,7 @@ public record Distribution : BaseEntity, IEntityTypeConfiguration<Distribution>
     public Guid RepositoryId { get; set; }
 
     public virtual Repository Repository { get; set; } = default!;
-    public virtual IEnumerable<Component> Components { get; set; } = [];
+    //public virtual IEnumerable<Component> Components { get; set; } = [];
 
     public void Configure(EntityTypeBuilder<Distribution> builder)
     {

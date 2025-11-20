@@ -1,52 +1,33 @@
 ﻿namespace PackManCore.Entities;
+
 public record Artifact : BaseEntity, IEntityTypeConfiguration<Artifact>
 {
-    public Guid ComponentId { get; set; }
+    public required string Path { get; set; }
+    public required string Etag { get; set; }
+    public required string ContentType { get; set; }
 
-    #region Required Fields
+    public Guid RepositoryId { get; set; }
 
-    public string Name { get; set; } = default!;
-    public EnumArchitecture Architecture { get; set; } = default!;
-    public string Version { get; set; } = default!;
-
-    #endregion Required Fields
-
-    #region Optional Fields
-
-    public EnumMultiArchType? MultiArch { get; set; }
-    public EnumPackagePriority? Priority { get; set; }
-    public bool Essential { get; set; }
-    public string? Section { get; set; }
-    public string? Origin { get; set; }
-    public string? Maintainer { get; set; }
-    public string? OriginalMaintainer { get; set; }
-    public string? Bugs { get; set; }
-    public long? InstalledSize { get; set; }
-    public string? PreDepends { get; set; }
-    public string? Depends { get; set; }
-    public string? Recommends { get; set; }
-    public string? Suggests { get; set; }
-    public string? Filename { get; set; }
-    public long? Size { get; set; }
-    public string? MD5Sum { get; set; }
-    public string? SHA1 { get; set; }
-    public string? SHA256 { get; set; }
-    public string? SHA512 { get; set; }
-    public string? Homepage { get; set; }
-    public string? Description { get; set; }
-    public string? Task { get; set; }
-    public string? DescriptionMd5 { get; set; }
-
-    #endregion Optional Fields
-
-    public Component Component { get; set; } = default!;
+    public DateTime LastDownload { get; set; }
+    public Repository Repository { get; set; } = default!;
+    public ICollection<ArtifactAttribute> Attributes { get; set; } = [];
 
     public void Configure(EntityTypeBuilder<Artifact> builder)
     {
-        builder.HasIndex(i => new { i.Name, i.Version, i.Architecture });
+        builder.ToTable($"{nameof(Artifact)}s");
 
-        builder.HasOne(o => o.Component)
+        builder.HasIndex(m => new { m.Path, m.RepositoryId }).IsUnique();
+
+        builder.Property(p => p.Path)
+            .HasMaxLength(512)
+            .IsUnicode(false);
+
+        builder.Property(p => p.Etag)
+            .HasMaxLength(256)
+            .IsUnicode(false);
+
+        builder.HasOne(o => o.Repository)
             .WithMany(m => m.Artifacts)
-            .HasForeignKey(fk => fk.ComponentId);
+            .HasForeignKey(fk => fk.RepositoryId);
     }
 }

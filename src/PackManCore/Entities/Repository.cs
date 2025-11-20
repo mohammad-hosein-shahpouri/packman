@@ -9,8 +9,8 @@ public record Repository : BaseEntity, IEntityTypeConfiguration<Repository>
     public bool IsPublic { get; set; }
     public Guid StorageClassId { get; set; }
 
-    public virtual required StorageClass StorageClass { get; set; }
-    public virtual ICollection<Metadata> Metadatas { get; set; } = [];
+    public virtual StorageClass StorageClass { get; set; } = default!;
+    public ICollection<Artifact> Artifacts { get; set; } = [];
     public virtual ICollection<CleanupPolicy> CleanupPolicies { get; set; } = [];
     public virtual ICollection<Distribution> Distributions { get; set; } = [];
 

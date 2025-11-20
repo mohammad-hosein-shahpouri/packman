@@ -68,99 +68,66 @@ namespace PackManApplication.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<byte>("Architecture")
-                        .HasColumnType("smallint");
-
-                    b.Property<string>("Bugs")
+                    b.Property<string>("ContentType")
+                        .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<Guid>("ComponentId")
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<string>("Etag")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .IsUnicode(false)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<DateTime>("LastDownload")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<string>("Path")
+                        .IsRequired()
+                        .HasMaxLength(512)
+                        .IsUnicode(false)
+                        .HasColumnType("character varying(512)");
+
+                    b.Property<Guid>("RepositoryId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RepositoryId");
+
+                    b.HasIndex("Path", "RepositoryId")
+                        .IsUnique();
+
+                    b.ToTable("Artifacts", (string)null);
+                });
+
+            modelBuilder.Entity("PackManCore.Entities.ArtifactAttribute", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ArtifactId")
                         .HasColumnType("uuid");
 
                     b.Property<DateTime>("CreatedOn")
-                        .HasColumnType("timestamp with time zone");
+                        .HasColumnType("timestamp without time zone");
 
-                    b.Property<string>("Depends")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Description")
-                        .HasColumnType("text");
-
-                    b.Property<string>("DescriptionMd5")
-                        .HasColumnType("text");
-
-                    b.Property<bool>("Essential")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("Filename")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Homepage")
-                        .HasColumnType("text");
-
-                    b.Property<long?>("InstalledSize")
-                        .HasColumnType("bigint");
-
-                    b.Property<string>("MD5Sum")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Maintainer")
-                        .HasColumnType("text");
-
-                    b.Property<byte?>("MultiArch")
-                        .HasColumnType("smallint");
-
-                    b.Property<string>("Name")
+                    b.Property<string>("Key")
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("Origin")
-                        .HasColumnType("text");
-
-                    b.Property<string>("OriginalMaintainer")
-                        .HasColumnType("text");
-
-                    b.Property<string>("PreDepends")
-                        .HasColumnType("text");
-
-                    b.Property<byte?>("Priority")
-                        .HasColumnType("smallint");
-
-                    b.Property<string>("Recommends")
-                        .HasColumnType("text");
-
-                    b.Property<string>("SHA1")
-                        .HasColumnType("text");
-
-                    b.Property<string>("SHA256")
-                        .HasColumnType("text");
-
-                    b.Property<string>("SHA512")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Section")
-                        .HasColumnType("text");
-
-                    b.Property<long?>("Size")
-                        .HasColumnType("bigint");
-
-                    b.Property<string>("Suggests")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Task")
-                        .HasColumnType("text");
-
-                    b.Property<string>("Version")
-                        .IsRequired()
+                    b.Property<string>("Value")
                         .HasColumnType("text");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ComponentId");
+                    b.HasIndex("ArtifactId", "Key")
+                        .IsUnique();
 
-                    b.HasIndex("Name", "Version", "Architecture");
-
-                    b.ToTable("Artifact");
+                    b.ToTable("ArtifactAttributes", (string)null);
                 });
 
             modelBuilder.Entity("PackManCore.Entities.CleanupPolicy", b =>
@@ -176,7 +143,7 @@ namespace PackManApplication.Migrations
                         .HasColumnType("integer");
 
                     b.Property<DateTime>("CreatedOn")
-                        .HasColumnType("timestamp with time zone");
+                        .HasColumnType("timestamp without time zone");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -202,30 +169,6 @@ namespace PackManApplication.Migrations
                     b.ToTable("CleanupPolicy");
                 });
 
-            modelBuilder.Entity("PackManCore.Entities.Component", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedOn")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<Guid>("DistributionId")
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("Name")
-                        .HasColumnType("text");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("DistributionId");
-
-                    b.HasIndex("Name", "DistributionId");
-
-                    b.ToTable("Component");
-                });
-
             modelBuilder.Entity("PackManCore.Entities.Distribution", b =>
                 {
                     b.Property<Guid>("Id")
@@ -233,7 +176,7 @@ namespace PackManApplication.Migrations
                         .HasColumnType("uuid");
 
                     b.Property<DateTime>("CreatedOn")
-                        .HasColumnType("timestamp with time zone");
+                        .HasColumnType("timestamp without time zone");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -253,43 +196,6 @@ namespace PackManApplication.Migrations
                     b.ToTable("Distribution");
                 });
 
-            modelBuilder.Entity("PackManCore.Entities.Metadata", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime>("CreatedOn")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Etag")
-                        .IsRequired()
-                        .HasMaxLength(32)
-                        .IsUnicode(false)
-                        .HasColumnType("character varying(32)");
-
-                    b.Property<DateTime>("LastDownload")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Path")
-                        .IsRequired()
-                        .HasMaxLength(64)
-                        .IsUnicode(false)
-                        .HasColumnType("character varying(64)");
-
-                    b.Property<Guid>("RepositoryId")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("RepositoryId");
-
-                    b.HasIndex("Path", "RepositoryId")
-                        .IsUnique();
-
-                    b.ToTable("Metadata");
-                });
-
             modelBuilder.Entity("PackManCore.Entities.Repository", b =>
                 {
                     b.Property<Guid>("Id")
@@ -297,7 +203,7 @@ namespace PackManApplication.Migrations
                         .HasColumnType("uuid");
 
                     b.Property<DateTime>("CreatedOn")
-                        .HasColumnType("timestamp with time zone");
+                        .HasColumnType("timestamp without time zone");
 
                     b.Property<bool>("IsFlat")
                         .HasColumnType("boolean");
@@ -341,7 +247,7 @@ namespace PackManApplication.Migrations
                         .HasColumnType("text");
 
                     b.Property<DateTime>("CreatedOn")
-                        .HasColumnType("timestamp with time zone");
+                        .HasColumnType("timestamp without time zone");
 
                     b.Property<string>("Description")
                         .HasColumnType("text");
@@ -376,7 +282,7 @@ namespace PackManApplication.Migrations
                         .HasColumnType("text");
 
                     b.Property<DateTime>("CreatedOn")
-                        .HasColumnType("timestamp with time zone");
+                        .HasColumnType("timestamp without time zone");
 
                     b.Property<Guid>("RoleId")
                         .HasColumnType("uuid");
@@ -395,7 +301,7 @@ namespace PackManApplication.Migrations
                         .HasColumnType("uuid");
 
                     b.Property<DateTime>("CreatedOn")
-                        .HasColumnType("timestamp with time zone");
+                        .HasColumnType("timestamp without time zone");
 
                     b.Property<byte>("Kind")
                         .HasColumnType("smallint");
@@ -499,7 +405,7 @@ namespace PackManApplication.Migrations
                         .HasColumnType("text");
 
                     b.Property<DateTime>("CreatedOn")
-                        .HasColumnType("timestamp with time zone");
+                        .HasColumnType("timestamp without time zone");
 
                     b.Property<Guid>("UserId")
                         .HasColumnType("uuid");
@@ -520,7 +426,7 @@ namespace PackManApplication.Migrations
                         .HasColumnType("uuid");
 
                     b.Property<DateTime>("CreatedOn")
-                        .HasColumnType("timestamp with time zone");
+                        .HasColumnType("timestamp without time zone");
 
                     b.HasKey("UserId", "RoleId");
 
@@ -549,13 +455,24 @@ namespace PackManApplication.Migrations
 
             modelBuilder.Entity("PackManCore.Entities.Artifact", b =>
                 {
-                    b.HasOne("PackManCore.Entities.Component", "Component")
+                    b.HasOne("PackManCore.Entities.Repository", "Repository")
                         .WithMany("Artifacts")
-                        .HasForeignKey("ComponentId")
+                        .HasForeignKey("RepositoryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Component");
+                    b.Navigation("Repository");
+                });
+
+            modelBuilder.Entity("PackManCore.Entities.ArtifactAttribute", b =>
+                {
+                    b.HasOne("PackManCore.Entities.Artifact", "Artifact")
+                        .WithMany("Attributes")
+                        .HasForeignKey("ArtifactId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Artifact");
                 });
 
             modelBuilder.Entity("PackManCore.Entities.CleanupPolicy", b =>
@@ -569,32 +486,10 @@ namespace PackManApplication.Migrations
                     b.Navigation("Repository");
                 });
 
-            modelBuilder.Entity("PackManCore.Entities.Component", b =>
-                {
-                    b.HasOne("PackManCore.Entities.Distribution", "Distribution")
-                        .WithMany("Components")
-                        .HasForeignKey("DistributionId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Distribution");
-                });
-
             modelBuilder.Entity("PackManCore.Entities.Distribution", b =>
                 {
                     b.HasOne("PackManCore.Entities.Repository", "Repository")
                         .WithMany("Distributions")
-                        .HasForeignKey("RepositoryId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Repository");
-                });
-
-            modelBuilder.Entity("PackManCore.Entities.Metadata", b =>
-                {
-                    b.HasOne("PackManCore.Entities.Repository", "Repository")
-                        .WithMany("Metadatas")
                         .HasForeignKey("RepositoryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -654,23 +549,18 @@ namespace PackManApplication.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("PackManCore.Entities.Component", b =>
+            modelBuilder.Entity("PackManCore.Entities.Artifact", b =>
                 {
-                    b.Navigation("Artifacts");
-                });
-
-            modelBuilder.Entity("PackManCore.Entities.Distribution", b =>
-                {
-                    b.Navigation("Components");
+                    b.Navigation("Attributes");
                 });
 
             modelBuilder.Entity("PackManCore.Entities.Repository", b =>
                 {
+                    b.Navigation("Artifacts");
+
                     b.Navigation("CleanupPolicies");
 
                     b.Navigation("Distributions");
-
-                    b.Navigation("Metadatas");
                 });
 
             modelBuilder.Entity("PackManCore.Entities.Role", b =>

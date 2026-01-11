@@ -7,10 +7,14 @@ public record Repository : BaseEntity, IEntityTypeConfiguration<Repository>
 
     public bool IsFlat { get; set; }
     public bool IsPublic { get; set; }
+
+    public byte ArtifactCacheValidity { get; set; } = 60;
+    public byte NotFoundCacheValidity { get; set; } = 60;
+
     public Guid StorageClassId { get; set; }
 
     public virtual StorageClass StorageClass { get; set; } = default!;
-    public ICollection<Artifact> Artifacts { get; set; } = [];
+    public virtual ICollection<Artifact> Artifacts { get; set; } = [];
     public virtual ICollection<CleanupPolicy> CleanupPolicies { get; set; } = [];
     public virtual ICollection<Distribution> Distributions { get; set; } = [];
 
@@ -32,5 +36,11 @@ public record Repository : BaseEntity, IEntityTypeConfiguration<Repository>
         builder.HasOne(o => o.StorageClass)
             .WithMany(m => m.Repositories)
             .HasForeignKey(o => o.StorageClassId);
+
+        builder.Property(p => p.ArtifactCacheValidity)
+            .HasDefaultValue(60);
+
+        builder.Property(p => p.NotFoundCacheValidity)
+            .HasDefaultValue(60);
     }
 }

@@ -1,0 +1,20 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".dockerignore" />
+    <File Path=".editorconfig" />
+    <File Path=".gitignore" />
+    <File Path="CHANGELOG.md" />
+    <File Path="docker-bake.hcl" />
+    <File Path="docker-compose.yaml" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/Src/">
+    <Project Path="src/PackManApplication/PackManApplication.csproj" />
+    <Project Path="src/PackManCore/PackManCore.csproj" />
+    <Project Path="src/PackManCtl/PackManCtl.csproj" />
+    <Project Path="src/PackManServer/PackManServer.csproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="tests/PackMan.IntegrationTest/PackMan.IntegrationTest.csproj" />
+  </Folder>
+</Solution>

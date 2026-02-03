@@ -29,7 +29,7 @@ builder.Services.AddFastEndpoints(opt => opt.Assemblies = AppDomain.CurrentDomai
     }).AddEndpointsApiExplorer();
 
 builder.Services.AddAuthorization();
-
+builder.Services.AddSpaStaticFiles(configuration => configuration.RootPath = "ClientApp/dist");
 builder.Services.AddResponseCompression();
 
 var app = builder.Build();
@@ -64,4 +64,13 @@ app.UseFastEndpoints(static c =>
 });
 
 if (IsDevelopment) app.UseSwaggerGen();
+
+app.UseSpa(spa =>
+{
+    spa.Options.SourcePath = "ClientApp";
+    //spa.Options.DevServerPort = 5175;
+
+    if (IsDevelopment) spa.UseViteDevelopmentServer("dev", JsRuntime.Bun);
+});
+
 app.Run();

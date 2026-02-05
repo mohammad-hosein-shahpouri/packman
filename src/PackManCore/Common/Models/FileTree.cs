@@ -14,15 +14,40 @@ public class FileTree
         }
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="path"></param>
     public void Append(string path)
     {
         var tree = this;
         Append(ref tree, path);
     }
 
-    private static void Append(ref FileTree tree, string path)
-        => Append(ref tree, [.. path.Split('/').Where(w => !string.IsNullOrWhiteSpace(w))]);
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="paths"></param>
+    /// <returns></returns>
+    public static FileTree Create(params List<string> paths)
+    {
+        var normalizedPaths = paths.Select(s => s.Trim('/'));
+        var tree = new FileTree
+        {
+            Name = "/",
+            IsDirectory = true,
+            Nodes = []
+        };
 
+        foreach (var path in normalizedPaths)
+            Append(ref tree, path);
+
+
+        return tree;
+    }
+
+    private static void Append(ref FileTree tree, string path)
+       => Append(ref tree, [.. path.Split('/').Where(w => !string.IsNullOrWhiteSpace(w))]);
     private static void Append(ref FileTree tree, string[] path)
     {
         if (path.Length == 0)
@@ -41,23 +66,6 @@ public class FileTree
             node = tree.Nodes.FirstOrDefault(a => a.Name.Equals(path[0]));
         }
         Append(ref node!, path[1..]);
-    }
-
-    public static FileTree Create(params List<string> paths)
-    {
-        var normalizedPaths = paths.Select(s => s.Trim('/'));
-        var tree = new FileTree
-        {
-            Name = "/",
-            IsDirectory = true,
-            Nodes = []
-        };
-
-        foreach (var path in normalizedPaths)
-            Append(ref tree, path);
-
-
-        return tree;
     }
 
 }

@@ -10,10 +10,10 @@ public class GetRepositoryEndpoint : Endpoint<GetRepositoryRequest, ApiResponse<
         Group<RepositoriesGroup>();
     }
 
-    public override Task<ApiResponse<GetRepositoryResponse>> ExecuteAsync(GetRepositoryRequest req, CancellationToken ct)
+    public override async Task<ApiResponse<GetRepositoryResponse>> ExecuteAsync(GetRepositoryRequest req, CancellationToken ct)
     {
         var repositoryManager = Resolve<IRepositoryManager>();
-        var result = repositoryManager.GetRepositoryAsync(req, ct);
+        var result = await repositoryManager.GetRepositoryAsync(req, ct);
         return result;
     }
 }

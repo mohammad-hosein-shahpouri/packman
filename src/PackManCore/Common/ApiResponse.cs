@@ -6,7 +6,7 @@ public class ApiResponse
 {
     public bool Succeeded { get => Status == EnumApiResponseStatus.Success; }
     public EnumApiResponseStatus Status { get; set; }
-    public IEnumerable<string> Messages { get; set; } = Enumerable.Empty<string>();
+    public IEnumerable<string> Messages { get; set; } = [];
 
     [JsonIgnore]
     public Exception? Exception { get; set; }

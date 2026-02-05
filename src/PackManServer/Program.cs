@@ -1,7 +1,10 @@
 using System.Text.Json.Serialization;
+using AspNetCore.SpaServices.ViteDevelopmentServer;
+using AspNetCore.SpaServices.ViteDevelopmentServer.Enums;
 using FastEndpoints.Swagger;
 using PackManApplication;
 using PackManCore;
+using PackManCore.Constants;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,6 +25,8 @@ builder.Services.AddFastEndpoints(opt => opt.Assemblies = AppDomain.CurrentDomai
 
             settings.UseControllerSummaryAsTagDescription = true;
         };
+        cf.EndpointFilter = ep => (ep.EndpointTags ?? []).Contains(EndpointTags.EXCLUDED) is false;
+
         cf.ShortSchemaNames = true;
         cf.ExcludeNonFastEndpoints = true;
         cf.TagCase = TagCase.TitleCase;
@@ -56,12 +61,14 @@ app.UseFastEndpoints(static c =>
         return response;
     };
 
-    c.Endpoints.GlobalResponseModifier = static (resp, ctx) =>
+    c.Endpoints.GlobalResponseModifier = static (ctx, resp) =>
     {
-        if (ctx is ApiResponse response)
-            resp.Response.StatusCode = (int)response.Status;
+        if (resp is ApiResponse response)
+            ctx.Response.StatusCode = (int)response.Status;
     };
 });
+
+app.UseEndpoints(_ => { });
 
 if (IsDevelopment) app.UseSwaggerGen();
 
@@ -74,3 +81,6 @@ app.UseSpa(spa =>
 });
 
 app.Run();
+
+public partial class Program
+{ }

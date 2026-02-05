@@ -1,5 +1,7 @@
-﻿using PackManCore.ViewModels.Repositories.CreateRepository;
+using PackManCore.Common.Models;
+using PackManCore.ViewModels.Repositories.CreateRepository;
 using PackManCore.ViewModels.Repositories.DeleteRepository;
+using PackManCore.ViewModels.Repositories.GetArtifactTree;
 using PackManCore.ViewModels.Repositories.GetRepository;
 using PackManCore.ViewModels.Repositories.GetRepositoryList;
 using PackManCore.ViewModels.Repositories.UpdateRepository;
@@ -8,6 +10,7 @@ namespace PackManApplication.Managers;
 
 public class RepositoryManager(IApplicationDbContext dbContext, ILogger<RepositoryManager> logger) : IRepositoryManager
 {
+
     public async Task<ApiResponse<Guid>> CreateRepositoryAsync(CreateRepositoryRequest request, CancellationToken cancellationToken)
     {
         try
@@ -121,6 +124,44 @@ public class RepositoryManager(IApplicationDbContext dbContext, ILogger<Reposito
         {
             logger.LogError(e, e.Message);
             return ApiResponse.Error<GetRepositoryResponse>(e);
+        }
+    }
+
+    public async Task<ApiResponse<GetArtifactTreeResponse>> GetArtifactTreeAsync(GetArtifactTreeRequest request, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            request.Root = request.Root.Trim('/');
+            var repository = await dbContext
+                .Set<Repository>()
+                .Where(w => EF.Functions.ILike(w.Name, request.RepositoryName + "%"))
+                .Select(s => new { s.Id, s.Name })
+                .FirstOrDefaultAsync(cancellationToken);
+
+            if (repository is null)
+                return ApiResponse.NotFound<GetArtifactTreeResponse>();
+
+            var artifacts = await dbContext
+                .Set<Artifact>()
+                .Where(w => w.RepositoryId == repository.Id)
+                .Where(w => EF.Functions.ILike(w.Path, request.Root + "%"))
+                .Select(s => s.Path)
+                .ToListAsync(cancellationToken);
+
+            var directoryTree = FileTree.Create(artifacts);
+
+
+            var result = ApiResponse.Success(new GetArtifactTreeResponse
+            {
+                Files = directoryTree
+            });
+
+            return result;
+        }
+        catch (Exception e)
+        {
+            logger.LogError(e, e.Message);
+            return ApiResponse.Error<GetArtifactTreeResponse>(e);
         }
     }
 }

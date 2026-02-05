@@ -16,5 +16,6 @@
   </Folder>
   <Folder Name="/Tests/">
     <Project Path="tests/PackMan.IntegrationTest/PackMan.IntegrationTest.csproj" />
+    <Project Path="tests/PackMan.UnitTest/PackMan.UnitTest.csproj" />
   </Folder>
 </Solution>

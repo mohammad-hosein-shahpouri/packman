@@ -3,6 +3,9 @@ root = true
 # All files
 [*]
 indent_style = space
+end_of_line = lf
+charset = utf-8
+trim_trailing_whitespace = true
 
 # Xml files
 [*.xml]
@@ -375,5 +378,3 @@ dotnet_naming_style.s_camelcase.required_prefix = s_
 dotnet_naming_style.s_camelcase.required_suffix = 
 dotnet_naming_style.s_camelcase.word_separator = 
 dotnet_naming_style.s_camelcase.capitalization = camel_case
-
-dotnet_diagnostic.CS1591.severity = none

@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react-swc'
+import tailwindcss from '@tailwindcss/vite'
 import { readdirSync } from 'fs'
 import { join, resolve } from 'path';
 
@@ -10,9 +11,6 @@ const srcRootContent = readdirSync(srcPath, { withFileTypes: true }).map((dirent
 srcRootContent.forEach((directory) => {
     absolutePathAliases[directory] = join(srcPath, directory);
 });
-
-if (process["isBun"])
-    console.log("Running using bun")
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -29,5 +27,5 @@ export default defineConfig({
         },
         host: "0.0.0.0"
     },
-    plugins: [react()]
+    plugins: [react(), tailwindcss()],
 })

@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@import "./theme.css";
+
+@layer base {
+    h1,
+    .h1 {
+        @apply text-3xl;
+    }
+
+    h2,
+    .h2 {
+        @apply text-2xl;
+    }
+
+    h3,
+    .h3 {
+        @apply text-xl;
+    }
+
+    h4,
+    .h4 {
+        @apply text-lg;
+    }
+
+    h5,
+    .h5 {
+        @apply text-base;
+    }
+
+    h6,
+    .h6 {
+        @apply text-sm;
+    }
+}
+
+@layer components {
+    #container {
+        transition: filter .5s;
+        @apply flex flex-col overflow-y-auto grow gap-2 relative py-4 px-2 md:px-4 rounded-lg xl:ml-2 xl:mb-1;
+    }
+
+    .error-page {
+        animation-duration: .1s;
+        @apply w-11/12 sm:w-1/2 lg:w-1/3 xl:w-1/4 p-3 lg:px-10 xl:px-5 xl:py-5 bg-white dark:bg-dark rounded-2xl select-none;
+    }
+
+        .error-page > h1 {
+            height: 200px;
+            font-family: Calibri;
+            font-weight: bold;
+            @apply text-[10rem] sm:text-[12rem] md:text-[14rem] lg:text-[13rem] flex items-center justify-center text-primary;
+        }
+
+        .error-page > h2 {
+            @apply text-center text-dark dark:text-white;
+        }
+
+        .error-page > h5 {
+            @apply text-secondary text-center;
+        }
+
+        .error-page > .btn {
+            transition-duration: .25s;
+            @apply w-full mx-auto mt-5 flex flex-row justify-center items-center;
+        }
+
+            .error-page > .btn > svg {
+                transition-duration: .25s;
+                @apply mr-2;
+            }
+
+            .error-page > .btn:hover > svg {
+                @apply mr-3;
+            }
+}
+
+@layer utilities {
+    .badge {
+        @apply flex flex-row gap-1 items-center justify-center p-1 m-1 rounded-lg !text-sm;
+    }
+}
+
+* {
+    outline: none !important;
+}
+
+hr {
+    height: 1px;
+    border: 0;
+    margin-block: .15em;
+}
+
+a:hover {
+    color: var(--primary);
+    /*text-decoration: underline;*/
+    text-underline-offset: 7px;
+}
+
+a.btn:hover {
+    text-decoration: none;
+}
+
+a.navbar-item {
+    text-decoration: none;
+}
+
+.ltr {
+    direction: ltr;
+}
+
+.bg-food {
+    background-image: url("../images/food-background.jpg");
+    background-size: cover;
+}
+
+.layout-filter {
+    backdrop-filter: blur(10px);
+}
+
+.doc-image-preview {
+    background-size: contain;
+    background-repeat: no-repeat;
+}

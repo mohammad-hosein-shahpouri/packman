@@ -34,7 +34,7 @@ builder.Services.AddFastEndpoints(opt => opt.Assemblies = AppDomain.CurrentDomai
     }).AddEndpointsApiExplorer();
 
 builder.Services.AddAuthorization();
-builder.Services.AddSpaStaticFiles(configuration => configuration.RootPath = "ClientApp/dist");
+builder.Services.AddSpaStaticFiles(configuration => configuration.RootPath = "ClientApp/");
 builder.Services.AddResponseCompression();
 
 var app = builder.Build();

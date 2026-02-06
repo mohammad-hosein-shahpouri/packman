@@ -5,20 +5,32 @@ WORKDIR /app
 EXPOSE 8080
 EXPOSE 8081
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0-noble AS build
+FROM oven/bun:1.3-slim AS build-ui
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["./src/PackManServer/PackManServer.csproj", "./PackManServer/"]
-COPY ["src/PackManCore/PackManCore.csproj", "PackManCore/"]
-RUN dotnet restore "./PackManServer/PackManServer.csproj"
-COPY ["src/", "./"]
-RUN dotnet build "./PackManServer/PackManServer.csproj" -c $BUILD_CONFIGURATION -o /app/build
+COPY ["src/PackManServer/ClientApp/package.json", "./"]
+COPY ["src/PackManServer/ClientApp/package-lock.json", "./"]
+RUN bun install
+COPY ["src/PackManServer/ClientApp/", "./"]
+RUN --mount=type=cache,id=bun,target=/root/.bun \
+    bun run build
 
-FROM build AS publish
+FROM mcr.microsoft.com/dotnet/sdk:10.0-noble AS build-server
 ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "./PackManServer/PackManServer.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+WORKDIR /src
+COPY ["src/PackManCore/PackManCore.csproj", "PackManCore/"]
+COPY ["src/PackManApplication/PackManApplication.csproj", "PackManApplication/"]
+COPY ["./src/PackManServer/PackManServer.csproj", "./PackManServer/"]
+RUN --mount=type=cache,id=nuget,target=/root/.nuget/packages \
+    dotnet restore "./PackManServer/PackManServer.csproj"
+COPY ["src/", "./"]
+RUN --mount=type=cache,id=nuget,target=/root/.nuget/packages \
+    dotnet build "./PackManServer/PackManServer.csproj" --no-restore -c $BUILD_CONFIGURATION -o /app/build
+RUN --mount=type=cache,id=nuget,target=/root/.nuget/packages \
+    dotnet publish "./PackManServer/PackManServer.csproj" -c $BUILD_CONFIGURATION -o /app/publish
 
 FROM base AS final
 WORKDIR /app
-COPY --from=publish /app/publish .
+COPY --from=build-server /app/publish .
+COPY --from=build-ui /src/dist ./ClientApp
 ENTRYPOINT ["dotnet", "PackManServer.dll"]

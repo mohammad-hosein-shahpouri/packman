@@ -33,4 +33,5 @@ FROM base AS final
 WORKDIR /app
 COPY --from=build-server /app/publish .
 COPY --from=build-ui /src/dist ./ClientApp
+HEALTHCHECK --interval=30s --timeout=10s --retries=3 CMD curl -Ssf http://localhost:8080/health
 ENTRYPOINT ["dotnet", "PackManServer.dll"]

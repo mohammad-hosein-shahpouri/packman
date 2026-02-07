@@ -48,11 +48,40 @@ services:
     networks:
       - packman-network
 
+  packman:
+    container_name: packman
+    image: ghcr.io/mohammad-hosein-shahpouri/packman/server:v1.0-rc1
+    ports:
+      - published: 80
+        target: 8080
+      - published: 443
+        target: 8443
+    environment:
+      TZ: Asia/Tehran
+    stdin_open: true
+    restart: always
+    tty: true
+    volumes:
+      - packman-data:/var/lib/packman
+      - packman-logs:/var/log/packman
+    healthcheck:
+      test: ["CMD-SHELL", "curl -Ssf http://localhost:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - packman-network
+
 volumes:
   redis-data:
     name: redis-data
   postgresql-data:
     name: postgresql-data
+  packman-data:
+    name: packman-data
+  packman-logs:
+    name: packman-logs
 
 networks:
   packman-network:
@@ -61,4 +90,4 @@ networks:
     ipam:
       config:
         - subnet: 10.1.1.0/24
-          gateway: 10.1.1.1          
+          gateway: 10.1.1.1

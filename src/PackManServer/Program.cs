@@ -5,9 +5,13 @@ using FastEndpoints.Swagger;
 using PackManApplication;
 using PackManCore;
 using PackManCore.Constants;
+using PackManServer.Workers;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services
+    .AddHostedService<FirstTimeInitializationWorker>();
 
 builder.Services
     .AddPackManCore(builder.Configuration)

@@ -5,6 +5,7 @@ using FastEndpoints.Swagger;
 using PackManApplication;
 using PackManCore;
 using PackManCore.Constants;
+using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -36,6 +37,9 @@ builder.Services.AddFastEndpoints(opt => opt.Assemblies = AppDomain.CurrentDomai
 builder.Services.AddAuthorization();
 builder.Services.AddSpaStaticFiles(configuration => configuration.RootPath = "ClientApp/");
 builder.Services.AddResponseCompression();
+
+builder.Host.UseSerilog((hostingContext, loggerConfiguration) =>
+    loggerConfiguration.ReadFrom.Configuration(hostingContext.Configuration));
 
 var app = builder.Build();
 // Configure the HTTP request pipeline.

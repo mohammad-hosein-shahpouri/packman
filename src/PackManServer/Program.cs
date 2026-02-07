@@ -49,6 +49,8 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.UseResponseCompression();
 
+app.MapHealthChecks("/health");
+
 app.UseFastEndpoints(static c =>
 {
     c.Endpoints.RoutePrefix = "api";

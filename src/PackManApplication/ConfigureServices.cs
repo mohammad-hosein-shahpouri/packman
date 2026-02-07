@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
+using PackManApplication.HealthChecks;
 using PackManApplication.Managers;
 using PackManApplication.Persistence;
 using PackManApplication.Services;
@@ -78,6 +79,11 @@ public static class ConfigureServices
         });
 
         services.AddAuthorization();
+
+
+        services.AddHealthChecks()
+            .AddCheck<PostgresHealthCheck>(nameof(PostgresHealthCheck))
+            .AddCheck<RedisHealthCheck>(nameof(RedisHealthCheck));
 
         services
             .AddPostgres(configuration)

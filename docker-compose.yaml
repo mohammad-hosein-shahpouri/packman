@@ -58,6 +58,8 @@ services:
         target: 8443
     environment:
       TZ: Asia/Tehran
+      PACKMAN_RELOAD_ON_CONFIG_UPDATE: 'true'
+      PACKMAN_CONFIG_FILE_PATH: '/etc/packman/packman.yaml'
     stdin_open: true
     restart: always
     tty: true

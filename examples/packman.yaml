@@ -1,0 +1,4 @@
+## Database connection info
+# connectionStrings:
+#   postgres: Host=localhost;Port=5432;Database=packman;Username=postgres;Password=postgres;IncludeErrorDetail=true;
+#   redis: 127.0.0.1:6379,password=redis,defaultDatabase=0

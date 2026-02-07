@@ -8,6 +8,9 @@
     <File Path="docker-compose.yaml" />
     <File Path="README.md" />
   </Folder>
+  <Folder Name="/Solution Items/examples/">
+    <File Path="examples/packman.yaml" />
+  </Folder>
   <Folder Name="/Src/">
     <Project Path="src/PackManApplication/PackManApplication.csproj" />
     <Project Path="src/PackManCore/PackManCore.csproj" />

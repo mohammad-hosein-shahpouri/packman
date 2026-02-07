@@ -10,6 +10,8 @@ using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Configuration.AddYamlFile(ConfigFilePath, optional: false, reloadOnChange: ReloadOnConfigChange);
+
 builder.Services
     .AddHostedService<FirstTimeInitializationWorker>();
 

@@ -50,7 +50,7 @@ services:
 
   packman:
     container_name: packman
-    image: ghcr.io/mohammad-hosein-shahpouri/packman/server:v1.0-rc1
+    image: ghcr.io/mohammad-hosein-shahpouri/packman/server:v1.0-rc2
     ports:
       - published: 80
         target: 8080
@@ -64,7 +64,9 @@ services:
     restart: always
     tty: true
     volumes:
-      - packman-data:/var/lib/packman
+  
+      - D:/etc/packman/packman.yaml:/etc/packman/packman.yaml:ro
+      - packman-data:/var/lib/packman/data
       - packman-logs:/var/log/packman
     healthcheck:
       test: ["CMD-SHELL", "curl -Ssf http://localhost:8080/health"]

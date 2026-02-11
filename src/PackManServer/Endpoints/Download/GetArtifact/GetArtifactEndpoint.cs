@@ -1,6 +1,6 @@
 using PackManCore.Constants;
 using PackManCore.Utilities;
-using PackManCore.ViewModels.Dpwnload.GetArtifact;
+using PackManCore.ViewModels.Download.GetArtifact;
 
 namespace PackManServer.Endpoints.Artifacts.GetArtifact;
 

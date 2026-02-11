@@ -14,6 +14,7 @@ builder.Configuration.AddYamlFile(ConfigFilePath, optional: false, reloadOnChang
 
 builder.Services
     .AddHostedService<FirstTimeInitializationWorker>();
+//.AddHostedService<UnixSockListener>();
 
 builder.Services
     .AddPackManCore(builder.Configuration)
@@ -55,6 +56,7 @@ if (IsProduction)
     app.UseHsts();
 }
 app.UseRouting();
+app.UseSpaStaticFiles();
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseResponseCompression();

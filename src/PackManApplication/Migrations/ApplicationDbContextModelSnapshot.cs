@@ -34,6 +34,7 @@ namespace PackManApplication.Migrations
                         .HasColumnType("text");
 
                     b.Property<Guid>("UserId")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
                     b.HasKey("LoginProvider", "ProviderKey");
@@ -46,6 +47,7 @@ namespace PackManApplication.Migrations
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<System.Guid>", b =>
                 {
                     b.Property<Guid>("UserId")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
                     b.Property<string>("LoginProvider")
@@ -91,6 +93,7 @@ namespace PackManApplication.Migrations
                         .HasColumnType("character varying(512)");
 
                     b.Property<Guid>("RepositoryId")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
                     b.HasKey("Id");
@@ -110,6 +113,7 @@ namespace PackManApplication.Migrations
                         .HasColumnType("uuid");
 
                     b.Property<Guid>("ArtifactId")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
                     b.Property<DateTime>("CreatedOn")
@@ -157,6 +161,7 @@ namespace PackManApplication.Migrations
                         .HasColumnType("character varying(512)");
 
                     b.Property<Guid>("RepositoryId")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
                     b.HasKey("Id");
@@ -184,6 +189,7 @@ namespace PackManApplication.Migrations
                         .HasColumnType("text");
 
                     b.Property<Guid>("RepositoryId")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
                     b.HasKey("Id");
@@ -227,6 +233,9 @@ namespace PackManApplication.Migrations
                         .HasColumnType("smallint")
                         .HasDefaultValue((byte)60);
 
+                    b.Property<int>("RemoteRequestTimeoutSeconds")
+                        .HasColumnType("integer");
+
                     b.Property<string>("RemoteUrl")
                         .IsRequired()
                         .HasMaxLength(64)
@@ -234,6 +243,7 @@ namespace PackManApplication.Migrations
                         .HasColumnType("character varying(64)");
 
                     b.Property<Guid>("StorageClassId")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
                     b.HasKey("Id");
@@ -295,6 +305,7 @@ namespace PackManApplication.Migrations
                         .HasColumnType("timestamp without time zone");
 
                     b.Property<Guid>("RoleId")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
                     b.HasKey("Id");
@@ -326,6 +337,21 @@ namespace PackManApplication.Migrations
                         .HasMaxLength(32)
                         .IsUnicode(false)
                         .HasColumnType("character varying(32)");
+
+                    b.Property<string>("S3AccessKey")
+                        .HasColumnType("text");
+
+                    b.Property<string>("S3BucketName")
+                        .HasColumnType("text");
+
+                    b.Property<string>("S3EndpointUrl")
+                        .HasColumnType("text");
+
+                    b.Property<string>("S3Region")
+                        .HasColumnType("text");
+
+                    b.Property<string>("S3SecretKey")
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
@@ -418,6 +444,7 @@ namespace PackManApplication.Migrations
                         .HasColumnType("timestamp without time zone");
 
                     b.Property<Guid>("UserId")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
                     b.HasKey("Id");
@@ -430,9 +457,11 @@ namespace PackManApplication.Migrations
             modelBuilder.Entity("PackManCore.Entities.UserRole", b =>
                 {
                     b.Property<Guid>("UserId")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
                     b.Property<Guid>("RoleId")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
                     b.Property<DateTime>("CreatedOn")

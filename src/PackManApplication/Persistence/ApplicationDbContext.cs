@@ -1,5 +1,6 @@
-﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
-using PackManCore.Entities.BaseEntities;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata;
+using PackManApplication.Persistence.Generators;
 using Role = PackManCore.Entities.Role;
 
 namespace PackManApplication.Persistence;
@@ -30,37 +31,20 @@ public class ApplicationDbContext : IdentityDbContext<User, Role, Guid, UserClai
         modelBuilder.ApplyConfiguration(new UserClaim());
         modelBuilder.Entity<IdentityUserLogin<Guid>>().ToTable("UserLogins");
         modelBuilder.Entity<IdentityUserToken<Guid>>().ToTable("UserTokens");
-    }
 
-    public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
-    {
-        foreach (var entry in ChangeTracker.Entries<BaseEntity>())
+
+        foreach (var entityType in modelBuilder.Model.GetEntityTypes())
         {
-            if (entry.State == EntityState.Modified && entry.Entity.Id == Guid.Empty)
-            {
-                // Entity has empty GUID, treat as new
-                entry.State = EntityState.Added;
-                entry.Entity.Id = Guid.CreateVersion7();
-            }
-            else if (entry.State == EntityState.Detached && entry.Entity.Id == Guid.Empty)
-            {
-                // Detached entity with empty GUID
-                entry.State = EntityState.Added;
-                entry.Entity.Id = Guid.CreateVersion7();
-            }
-            else if (entry.State == EntityState.Added && entry.Entity.Id == Guid.Empty)
-            {
-                // Already marked as Added but no GUID
-                entry.Entity.Id = Guid.CreateVersion7();
-            }
+            // Find all Guid properties (or specifically Primary Keys)
+            var properties = entityType.GetProperties()
+                .Where(p => p.ClrType == typeof(Guid));
 
-            //// Set CreatedOn for new entities
-            //if (entry.State == EntityState.Added && entry.Entity.CreatedOn == default)
-            //{
-            //    entry.Entity.CreatedOn = DateTime.UtcNow;
-            //}
+            foreach (var property in properties)
+            {
+                // Set the generator for Guid v7
+                property.SetValueGeneratorFactory((_, _) => new GuidV7Generator());
+                property.ValueGenerated = ValueGenerated.OnAdd;
+            }
         }
-
-        return await base.SaveChangesAsync(cancellationToken);
     }
 }

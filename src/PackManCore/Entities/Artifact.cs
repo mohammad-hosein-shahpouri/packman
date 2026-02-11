@@ -1,4 +1,4 @@
-﻿namespace PackManCore.Entities;
+namespace PackManCore.Entities;
 
 public record Artifact : BaseEntity, IEntityTypeConfiguration<Artifact>
 {

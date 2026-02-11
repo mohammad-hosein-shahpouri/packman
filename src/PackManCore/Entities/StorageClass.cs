@@ -1,10 +1,21 @@
-﻿namespace PackManCore.Entities;
+namespace PackManCore.Entities;
 
 public record StorageClass : BaseEntity, IEntityTypeConfiguration<StorageClass>
 {
     public required string Name { get; set; }
     public EnumStorageClassKind Kind { get; set; }
+
+    #region Local Fields
     public string? LocalDataDirectory { get; set; }
+    #endregion
+
+    #region Object storage fields
+    public string? S3BucketName { get; set; }
+    public string? S3EndpointUrl { get; set; }
+    public string? S3AccessKey { get; set; }
+    public string? S3SecretKey { get; set; }
+    public string? S3Region { get; set; }
+    #endregion
 
     public virtual ICollection<Repository> Repositories { get; set; } = [];
 

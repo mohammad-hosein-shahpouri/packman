@@ -1,4 +1,4 @@
-﻿using PackManCore.ViewModels.Accounts.GetCurrentUser;
+using PackManCore.ViewModels.Accounts.GetCurrentUser;
 using PackManCore.ViewModels.Accounts.Login;
 
 namespace PackManApplication.Managers;
@@ -63,7 +63,7 @@ public class AccountManager(IApplicationDbContext dbContext,
             var cacheResult = await cacheDbContext.StringGetAsync(cacheKey);
             if (cacheResult.HasValue)
             {
-                var cachedUser = JsonSerializer.Deserialize<GetCurrentUserResponse>(cacheResult!);
+                var cachedUser = JsonSerializer.Deserialize<GetCurrentUserResponse>(cacheResult.ToString());
                 return ApiResponse.Success(cachedUser!);
             }
 
@@ -73,7 +73,7 @@ public class AccountManager(IApplicationDbContext dbContext,
                 .ProjectToType<GetCurrentUserResponse>()
                 .FirstAsync(f => f.Id == currentUserService.UserId, cancellationToken);
 
-            await cacheDbContext.StringSetAsync(cacheKey, JsonSerializer.Serialize(user), TimeSpan.FromDays(1));
+            //await cacheDbContext.StringSetAsync(cacheKey, JsonSerializer.Serialize(user), TimeSpan.FromDays(1));
 
             return ApiResponse.Success(user);
         }

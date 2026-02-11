@@ -1,4 +1,4 @@
-﻿namespace PackManCore.Entities;
+namespace PackManCore.Entities;
 
 public record Repository : BaseEntity, IEntityTypeConfiguration<Repository>
 {
@@ -10,6 +10,7 @@ public record Repository : BaseEntity, IEntityTypeConfiguration<Repository>
 
     public byte ArtifactCacheValidity { get; set; } = 60;
     public byte NotFoundCacheValidity { get; set; } = 60;
+    public int RemoteRequestTimeoutSeconds { get; set; } = 60;
 
     public Guid StorageClassId { get; set; }
 

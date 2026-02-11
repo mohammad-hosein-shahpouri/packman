@@ -1,4 +1,3 @@
-
 using Microsoft.EntityFrameworkCore;
 using PackManCore.Entities;
 using PackManCore.Enums;
@@ -50,7 +49,6 @@ public class FirstTimeInitializationWorker : BackgroundService
 
         var defaultStorageClass = new StorageClass()
         {
-            Id = Guid.CreateVersion7(),
             Name = "default",
             Kind = EnumStorageClassKind.Local,
             LocalDataDirectory = defaultLocalDirectory
@@ -79,7 +77,6 @@ public class FirstTimeInitializationWorker : BackgroundService
 
         var defaultRole = new Role()
         {
-            Id = Guid.CreateVersion7(),
             Name = "admin",
             NormalizedName = "ADMIN"
         };

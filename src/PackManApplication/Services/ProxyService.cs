@@ -1,13 +1,18 @@
-﻿using System.Net;
+using System.Net;
+using Amazon;
+using Amazon.S3;
+using Carbon.Storage;
 using PackManCore.Common.Models;
 using PackManCore.Enums;
 
 namespace PackManApplication.Services;
 
-public class ProxyService(IApplicationDbContext dbContext/*, IDatabase cacheDb*/) : IProxyService
+public class ProxyService(IApplicationDbContext dbContext, IDatabase cacheDb) : IProxyService
 {
     public async Task<FetchResult> FetchDataAsync(string repositoryName, string path, CancellationToken cancellationToken)
     {
+        var cacheKey = $"Repositories:{repositoryName}:NotFounds";
+
         var repository = await dbContext.Set<Repository>()
             .AsSplitQuery()
             .Include(i => i.StorageClass)
@@ -17,8 +22,12 @@ public class ProxyService(IApplicationDbContext dbContext/*, IDatabase cacheDb*/
         // Repository does not exist in database
         if (repository is null) return new FetchResult { Status = HttpStatusCode.NotFound };
 
-        using var httpClient = new HttpClient();
+        using var httpClient = new HttpClient()
+        {
+            Timeout = TimeSpan.FromSeconds(repository.RemoteRequestTimeoutSeconds)
+        };
         byte[] bytes = [];
+
         var artifact = repository.Artifacts
             .FirstOrDefault(f => f.Path.Equals(path));
 
@@ -30,7 +39,7 @@ public class ProxyService(IApplicationDbContext dbContext/*, IDatabase cacheDb*/
         if (artifact != null)
         {
             // It's passed more than 30 mins from creation
-            if (DateTime.Now > (artifact.LastDownload + TimeSpan.FromMinutes(30)))
+            if (DateTime.Now > (artifact.LastDownload + TimeSpan.FromMinutes(repository.ArtifactCacheValidity)))
             {
                 // Send a HEAD request to check if there are any modifications on the requested file
                 httpResponse = await httpClient.SendAsync(new()
@@ -84,7 +93,14 @@ public class ProxyService(IApplicationDbContext dbContext/*, IDatabase cacheDb*/
         httpResponse = await httpClient
             .GetAsync(remoteUrl, cancellationToken);
 
-        if (!httpResponse.IsSuccessStatusCode) return new FetchResult { Status = httpResponse.StatusCode, };
+        if (!httpResponse.IsSuccessStatusCode)
+        {
+            if (httpResponse.StatusCode is HttpStatusCode.NotFound)
+                cacheDb.HashFieldSetAndSetExpiry(cacheKey,
+                    [new(path, EnumArtifactStatus.NotFound.ToString())],
+                    TimeSpan.FromMinutes(repository.NotFoundCacheValidity));
+            return new FetchResult { Status = httpResponse.StatusCode, };
+        }
 
         bytes = await httpResponse.Content.ReadAsByteArrayAsync(cancellationToken);
 
@@ -108,8 +124,8 @@ public class ProxyService(IApplicationDbContext dbContext/*, IDatabase cacheDb*/
             dbContext.Set<Artifact>().Update(artifact);
         }
 
-        await dbContext.SaveChangesAsync(cancellationToken);
         await WriteFileToStorageAsync(repository, path, bytes, cancellationToken);
+        await dbContext.SaveChangesAsync(cancellationToken);
         return new()
         {
             Status = httpResponse.StatusCode,
@@ -141,7 +157,7 @@ public class ProxyService(IApplicationDbContext dbContext/*, IDatabase cacheDb*/
     /// <returns>A Byte Array containing file data. Empty Array if file does not exists or is empty</returns>
     /// <exception cref="ArgumentNullException">When Repository Storage is null</exception>
     /// <exception cref="NotImplementedException">When Requested Storage is not supported yet</exception>
-    private async Task<byte[]> ReadFileFromStorageAsync(Repository repository, string path, CancellationToken cancellationToken)
+    private static async Task<byte[]> ReadFileFromStorageAsync(Repository repository, string path, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(repository);
         ArgumentNullException.ThrowIfNull(repository.StorageClass);
@@ -149,11 +165,35 @@ public class ProxyService(IApplicationDbContext dbContext/*, IDatabase cacheDb*/
 
         if (repository.StorageClass.Kind is EnumStorageClassKind.Local)
         {
-            var localFilePath = $"{repository.StorageClass.LocalDataDirectory!.TrimEnd('/')}/{repository.Name}/{path}";
+            var localFilePath = $"{repository.StorageClass.LocalDataDirectory!.TrimEnd('/')}/repositories/{repository.Name}/{path}";
             if (!File.Exists(localFilePath))
                 return [];
 
             return await File.ReadAllBytesAsync(localFilePath, cancellationToken);
+        }
+
+        if (repository.StorageClass.Kind is EnumStorageClassKind.S3CompatibleStorage)
+        {
+
+            var address = $"repositories/{repository.Name}/{path}";
+            var awsCredential = new AwsCredential(
+                accessKeyId: repository.StorageClass.S3AccessKey!,
+                secretAccessKey: repository.StorageClass.S3SecretKey!);
+            var s3Client = new S3Client(new AwsRegion(repository.StorageClass.S3Region!), awsCredential);
+
+            try
+            {
+                var request = new GetObjectRequest(repository.StorageClass.S3EndpointUrl!,
+                repository.StorageClass.S3BucketName!, address);
+                var response = await s3Client.GetObjectAsync(request, cancellationToken);
+
+                var bytes = await response.ReadAsByteArrayAsync();
+                return bytes;
+            }
+            catch (S3Exception ex) when (ex.HttpStatusCode == HttpStatusCode.NotFound)
+            {
+                return [];
+            }
         }
 
         throw new NotImplementedException();
@@ -168,7 +208,7 @@ public class ProxyService(IApplicationDbContext dbContext/*, IDatabase cacheDb*/
     /// <param name="cancellationToken"></param>
     /// <exception cref="ArgumentNullException">When Repository Storage is null</exception>
     /// <exception cref="NotImplementedException">When Requested Storage is not supported yet</exception>
-    private async Task WriteFileToStorageAsync(Repository repository, string path, byte[] bytes, CancellationToken cancellationToken)
+    private static async Task WriteFileToStorageAsync(Repository repository, string path, byte[] bytes, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(repository);
         ArgumentNullException.ThrowIfNull(repository.StorageClass);
@@ -176,9 +216,61 @@ public class ProxyService(IApplicationDbContext dbContext/*, IDatabase cacheDb*/
 
         if (repository.StorageClass.Kind is EnumStorageClassKind.Local)
         {
-            var localFilePath = $"{repository.StorageClass.LocalDataDirectory!.TrimEnd('/')}/{repository.Name}/{path}";
+            var localFilePath = $"{repository.StorageClass.LocalDataDirectory!.TrimEnd('/')}/repositories/{repository.Name}/{path}";
             PrepareLocalSaveEnvironment(localFilePath);
             await File.WriteAllBytesAsync(localFilePath, bytes, cancellationToken);
+            return;
+        }
+
+        if (repository.StorageClass.Kind is EnumStorageClassKind.S3CompatibleStorage)
+        {
+            var address = $"repositories/{repository.Name}/{path}";
+
+
+            var awsCredential = new AwsCredential(
+                accessKeyId: repository.StorageClass.S3AccessKey!,
+                secretAccessKey: repository.StorageClass.S3SecretKey!);
+
+            var s3Client = new S3Client(new AwsRegion(repository.StorageClass.S3Region!), awsCredential);
+
+            var initiateRequest = new InitiateMultipartUploadRequest(repository.StorageClass.S3EndpointUrl!,
+                repository.StorageClass.S3BucketName!, address);
+
+            var initiateResult = await s3Client.InitiateMultipartUploadAsync(initiateRequest);
+
+            var uploadId = initiateResult.UploadId;
+
+            try
+            {
+                List<IUploadBlock> uploadBlocks = [];
+                int chunkSize = 5 * (int)Math.Pow(2, 20);
+                var chunks = bytes.Chunk(chunkSize);
+
+                var partNumber = 1;
+                foreach (var chunk in chunks)
+                {
+                    using var ms = new MemoryStream(chunk);
+                    ms.Position = 0;
+                    var uploadPartRequest = new UploadPartRequest(repository.StorageClass.S3EndpointUrl!,
+                        repository.StorageClass.S3BucketName!, address, uploadId, partNumber++);
+                    uploadPartRequest.SetStream(ms);
+                    var uploadPartResponse = await s3Client.UploadPartAsync(uploadPartRequest, cancellationToken);
+                    uploadBlocks.Add(uploadPartResponse);
+                }
+
+                var completeRequest = new CompleteMultipartUploadRequest(repository.StorageClass.S3EndpointUrl!,
+                    repository.StorageClass.S3BucketName!, address, uploadId, [.. uploadBlocks]);
+                await s3Client.CompleteMultipartUploadAsync(completeRequest);
+            }
+            catch (Exception)
+            {
+                var abortRequest = new AbortMultipartUploadRequest(repository.StorageClass.S3EndpointUrl!,
+                    repository.StorageClass.S3BucketName!, address, uploadId);
+                await s3Client.AbortMultipartUploadAsync(abortRequest);
+                throw;
+            }
+
+
             return;
         }
 

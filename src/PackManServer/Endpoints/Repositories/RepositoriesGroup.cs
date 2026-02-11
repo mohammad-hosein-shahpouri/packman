@@ -1,4 +1,4 @@
-﻿namespace PackManServer.Endpoints.Repositories;
+namespace PackManServer.Endpoints.Repositories;
 
 public class RepositoriesGroup : Group
 {
@@ -11,6 +11,7 @@ public class RepositoriesGroup : Group
     {
         Configure(GroupName, _ =>
         {
+            _.AllowAnonymous();
         });
     }
 }

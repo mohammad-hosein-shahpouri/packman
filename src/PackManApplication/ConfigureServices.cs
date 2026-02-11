@@ -1,4 +1,4 @@
-﻿using System.Security.Claims;
+using System.Security.Claims;
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Configuration;
@@ -24,7 +24,7 @@ public static class ConfigureServices
             action.SignIn.RequireConfirmedAccount = false;
 
             action.User.AllowedUserNameCharacters = upper + lower + numbers + special;
-            action.User.RequireUniqueEmail = false;
+            action.User.RequireUniqueEmail = true;
 
             action.Password.RequireDigit = false;
             action.Password.RequiredLength = 5;
@@ -108,6 +108,9 @@ public static class ConfigureServices
     private static IServiceCollection AddServices(this IServiceCollection services)
     {
         services.AddTransient<ICurrentUserService, CurrentUserService>();
+        services.AddScoped<IProxyService, ProxyService>()
+            .AddScoped<ICacheService, CacheService>();
+
         services.AddSingleton<ITokenService, TokenService>();
         return services;
     }

@@ -1,0 +1,10 @@
+apiVersion: v2
+name: packman-server
+version: 1.0.0
+type: application
+maintainers:
+  - name: Mohammad Hosein Shahpouri
+    email: mh.shahpouri@pishgamrayan.com
+sources:
+  - https://github.com/mohammad-hosein-shahpouri/packman
+kubeVersion: ">= 1.34.0"

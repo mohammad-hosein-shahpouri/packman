@@ -1,0 +1,24 @@
+{{ $name := .Chart.Name }}
+{{ $instance := .Release.Name }}
+{{ $component := "server"}}
+{{ $partOf := "packman"}}
+
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Release.Name }}-data
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: {{ $name }}
+    app.kubernetes.io/instance: {{ $instance }}
+    app.kubernetes.io/component: {{ $component }}
+    app.kubernetes.io/part-of: {{ $partOf }}
+  annotations:
+    helm.sh/resource-policy: keep
+spec:
+  accessModes:  
+    -  "ReadWriteMany
+  resources:
+    requests:
+      storage: {{ .Values.volumes.logsVolumeSize }}
+---

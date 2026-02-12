@@ -1,0 +1,19 @@
+service:
+  httpPort: 80
+  httpsPort: 443
+  type: ClusterIP
+
+application:
+  replicas: 1
+  image:
+    repository: ghcr.io/mohammad-hosein-shahpouri/packman/server
+    tag: latest
+  connectionStrings:
+    postgres: ~
+    redis: ~
+  defaultPassword: ~
+  dataDirectory: /var/lib/packman/data
+
+volumes:
+  logsVolumeSize: 5Gi
+  dataVolumeSize: 25Gi

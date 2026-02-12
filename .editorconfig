@@ -8,6 +8,10 @@ charset = utf-8
 trim_trailing_whitespace = true
 
 # Xml files
+[*.{yml,yaml}]
+indent_size = 2
+
+# Xml files
 [*.xml]
 indent_size = 2
 

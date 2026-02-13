@@ -1,8 +1,8 @@
-﻿namespace PackManCore.ViewModels.Repositories.UpdateRepository;
+namespace PackManCore.ViewModels.Repositories.UpdateRepository;
 
 public record UpdateRepositoryRequest : IRegister
 {
-    public Guid Id { get; set; }
+    public required string Name { get; set; }
     public required string RemoteUrl { get; set; }
 
     public bool IsFlat { get; set; }

@@ -66,7 +66,7 @@ public class RepositoryManager(IApplicationDbContext dbContext, ILogger<Reposito
         {
             var repository = await dbContext
                 .Set<Repository>()
-                .FirstOrDefaultAsync(r => r.Id == request.Id, cancellationToken);
+                .FirstOrDefaultAsync(r => r.Name == request.Name, cancellationToken);
 
             if (repository is null)
                 return ApiResponse.NotFound();
@@ -92,7 +92,7 @@ public class RepositoryManager(IApplicationDbContext dbContext, ILogger<Reposito
             var repository = await dbContext
                 .Set<Repository>()
                 .Include(r => r.Distributions)
-                .FirstOrDefaultAsync(r => r.Id == request.Id, cancellationToken);
+                .FirstOrDefaultAsync(r => r.Name == request.Name, cancellationToken);
 
             if (repository is null)
                 return ApiResponse.NotFound();
@@ -125,7 +125,7 @@ public class RepositoryManager(IApplicationDbContext dbContext, ILogger<Reposito
         {
             var repository = await dbContext
                 .Set<Repository>()
-                .Where(r => r.Id == request.Id)
+                .Where(r => r.Name == request.Name)
                 .ProjectToType<GetRepositoryResponse>()
                 .FirstOrDefaultAsync(cancellationToken);
             if (repository is null)
@@ -146,7 +146,7 @@ public class RepositoryManager(IApplicationDbContext dbContext, ILogger<Reposito
             request.Root = request.Root.Trim('/');
             var repository = await dbContext
                 .Set<Repository>()
-                .Where(w => EF.Functions.ILike(w.Name, request.RepositoryName + "%"))
+                .Where(w => w.Name.Equals(request.Name))
                 .Select(s => new { s.Id, s.Name })
                 .FirstOrDefaultAsync(cancellationToken);
 

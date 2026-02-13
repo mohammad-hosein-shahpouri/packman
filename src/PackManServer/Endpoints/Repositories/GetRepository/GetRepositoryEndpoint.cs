@@ -1,4 +1,4 @@
-﻿using PackManCore.ViewModels.Repositories.GetRepository;
+using PackManCore.ViewModels.Repositories.GetRepository;
 
 namespace PackManServer.Endpoints.Repositories.GetRepository;
 
@@ -6,7 +6,7 @@ public class GetRepositoryEndpoint : Endpoint<GetRepositoryRequest, ApiResponse<
 {
     public override void Configure()
     {
-        Get("/{Id}");
+        Get("/{Name}");
         Group<RepositoriesGroup>();
     }
 

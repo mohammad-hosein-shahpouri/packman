@@ -1,4 +1,4 @@
-﻿using PackManCore.ViewModels.Repositories.UpdateRepository;
+using PackManCore.ViewModels.Repositories.UpdateRepository;
 
 namespace PackManServer.Endpoints.Repositories.UpdateRepository;
 
@@ -6,7 +6,7 @@ public class UpdateRepositoryEndpoint : Endpoint<UpdateRepositoryRequest, ApiRes
 {
     public override void Configure()
     {
-        Put("/{Id}");
+        Put("/{Name}");
         Group<RepositoriesGroup>();
     }
 

@@ -1,6 +1,6 @@
-﻿namespace PackManCore.ViewModels.Repositories.DeleteRepository;
+namespace PackManCore.ViewModels.Repositories.DeleteRepository;
 
 public record DeleteRepositoryRequest
 {
-    public Guid Id { get; set; }
+    public required string Name { get; set; }
 }

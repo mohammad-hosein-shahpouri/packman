@@ -6,7 +6,7 @@ public class GetArtifactTreeEndpoint : Endpoint<GetArtifactTreeRequest, ApiRespo
 {
     public override void Configure()
     {
-        Get("/{RepositoryName}/artifacts/tree");
+        Get("/{Name}/artifacts/tree");
         Group<RepositoriesGroup>();
     }
 

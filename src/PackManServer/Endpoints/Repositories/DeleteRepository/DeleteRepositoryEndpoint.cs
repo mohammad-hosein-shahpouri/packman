@@ -1,4 +1,4 @@
-﻿using PackManCore.ViewModels.Repositories.DeleteRepository;
+using PackManCore.ViewModels.Repositories.DeleteRepository;
 
 namespace PackManServer.Endpoints.Repositories.DeleteRepository;
 
@@ -6,7 +6,7 @@ public class DeleteRepositoryEndpoint : Endpoint<DeleteRepositoryRequest, ApiRes
 {
     public override void Configure()
     {
-        Delete("/{Id}");
+        Delete("/{Name}");
         Group<RepositoriesGroup>();
     }
 

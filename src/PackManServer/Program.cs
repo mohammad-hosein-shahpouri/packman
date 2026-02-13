@@ -1,7 +1,6 @@
 using System.Runtime.InteropServices;
 using System.Text.Json.Serialization;
 using AspNetCore.SpaServices.ViteDevelopmentServer;
-using AspNetCore.SpaServices.ViteDevelopmentServer.Enums;
 using FastEndpoints.Swagger;
 using PackManApplication;
 using PackManCore;
@@ -79,7 +78,7 @@ if (IsProduction)
     app.UseHsts();
 }
 app.UseRouting();
-app.UseSpaStaticFiles();
+//app.UseSpaStaticFiles();
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseResponseCompression();
@@ -114,7 +113,7 @@ app.UseSpa(spa =>
     spa.Options.SourcePath = "ClientApp";
     //spa.Options.DevServerPort = 5175;
 
-    if (IsDevelopment) spa.UseViteDevelopmentServer("dev", JsRuntime.Bun);
+    if (IsDevelopment) spa.UseViteDevelopmentServer("dev");
 });
 
 app.Run();

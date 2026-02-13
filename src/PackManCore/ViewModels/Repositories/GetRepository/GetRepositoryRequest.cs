@@ -1,6 +1,6 @@
-﻿namespace PackManCore.ViewModels.Repositories.GetRepository;
+namespace PackManCore.ViewModels.Repositories.GetRepository;
 
 public record GetRepositoryRequest
 {
-    public Guid Id { get; set; }
+    public required string Name { get; set; }
 }

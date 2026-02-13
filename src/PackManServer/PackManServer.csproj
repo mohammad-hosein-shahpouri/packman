@@ -6,7 +6,7 @@
         <ImplicitUsings>enable</ImplicitUsings>
         <UserSecretsId>f1ba7b47-bf36-42d5-ab61-77a747929622</UserSecretsId>
         <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
-        <SpaRoot>ClientApp/</SpaRoot>
+        <SpaRoot>ClientApp</SpaRoot>
     </PropertyGroup>
 
     <ItemGroup>

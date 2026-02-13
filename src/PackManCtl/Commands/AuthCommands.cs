@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.Json;
 using PackManCore.ViewModels.Accounts.GetCurrentUser;
 using PackManCore.ViewModels.Accounts.Login;
@@ -11,12 +12,12 @@ internal class AuthCommands : BaseCommand
         switch (commands[1])
         {
             case "login":
-                if (commands.Length < 4)
+                if (commands.Length < 3)
                 {
-                    Console.WriteLine("Usage: auth login <username> <password>");
+                    Console.WriteLine("Usage: auth login <username>");
                     return;
                 }
-                await Login(commands[2], commands[3]);
+                await Login(commands[2]);
                 break;
             case "whoami":
                 await WhoAmI();
@@ -29,8 +30,30 @@ internal class AuthCommands : BaseCommand
     }
 
 
-    async Task Login(string username, string password)
+    async Task Login(string username)
     {
+
+        string password = "";
+        if (Flags.PasswordStdin)
+        {
+            using var reader = new StreamReader(Console.OpenStandardInput());
+            password = (await reader.ReadToEndAsync()).Trim();
+        }
+        else
+        {
+            Console.Write($"Password for user ({username}): ");
+            var sb = new StringBuilder();
+            while (true)
+            {
+                var key = Console.ReadKey(intercept: true);
+                if (key.Key == ConsoleKey.Enter) break;
+                if (key.Key == ConsoleKey.Backspace && sb.Length > 0) sb.Remove(sb.Length - 1, 1);
+                else if (!char.IsControl(key.KeyChar)) sb.Append(key.KeyChar);
+            }
+            Console.WriteLine();
+            password = sb.ToString();
+        }
+
         var loginRequest = new LoginRequest()
         {
             UserNameOrEmail = username,
@@ -39,7 +62,6 @@ internal class AuthCommands : BaseCommand
 
         var response = await new SocketCommunicator()
             .SendPostAsync<LoginRequest, LoginResponse>("/api/accounts/login", loginRequest);
-
 
         if (response.Succeeded)
         {

@@ -1,6 +1,6 @@
-﻿namespace PackManCore.ViewModels.StorageClasses.DeleteStorageClass;
+namespace PackManCore.ViewModels.StorageClasses.DeleteStorageClass;
 
 public record DeleteStorageClassRequest
 {
-    public Guid Id { get; set; }
+    public required string Name { get; set; }
 }

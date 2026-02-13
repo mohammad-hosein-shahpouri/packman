@@ -1,6 +1,6 @@
-﻿namespace PackManCore.ViewModels.StorageClasses.GetStorageClass;
+namespace PackManCore.ViewModels.StorageClasses.GetStorageClass;
 
 public record GetStorageClassRequest
 {
-    public Guid Id { get; set; }
+    public required string Name { get; set; }
 }

@@ -1,7 +1,7 @@
-﻿using PackManCore.ViewModels.StorageClasses.CreateStorageClass;
+using PackManCore.ViewModels.StorageClasses.CreateStorageClass;
 using PackManCore.ViewModels.StorageClasses.DeleteStorageClass;
 using PackManCore.ViewModels.StorageClasses.GetStorageClass;
-using PackManCore.ViewModels.StorageClasses.UpdateStorageClass;
+using PackManCore.ViewModels.StorageClasses.GetStorageClassList;
 
 namespace PackManApplication.Managers;
 
@@ -30,34 +30,12 @@ public class StorageClassManager(IApplicationDbContext dbContext, ILogger<Reposi
         {
             var storageClass = await dbContext
                 .Set<StorageClass>()
-                .FirstOrDefaultAsync(sc => sc.Id == request.Id, cancellationToken);
+                .FirstOrDefaultAsync(f => f.Name.Equals(request.Name), cancellationToken);
             if (storageClass is null) return ApiResponse.NotFound();
             dbContext.Set<StorageClass>()
                 .Remove(storageClass);
             await dbContext
                 .SaveChangesAsync(cancellationToken);
-            return ApiResponse.Success();
-        }
-        catch (Exception e)
-        {
-            logger.LogError(e, e.Message);
-            return ApiResponse.Error(e);
-        }
-    }
-
-    public async Task<ApiResponse> UpdateStorageClassAsync(UpdateStorageClassRequest request, CancellationToken cancellationToken)
-    {
-        try
-        {
-            var storageClass = await dbContext
-                .Set<StorageClass>()
-                .FirstOrDefaultAsync(sc => sc.Id == request.Id, cancellationToken);
-            if (storageClass is null) return ApiResponse.NotFound();
-            //storageClass = request.Adapt(storageClass);
-            //dbContext.Set<StorageClass>()
-            //    .Update(storageClass);
-            //await dbContext
-            //    .SaveChangesAsync(cancellationToken);
             return ApiResponse.Success();
         }
         catch (Exception e)
@@ -74,7 +52,7 @@ public class StorageClassManager(IApplicationDbContext dbContext, ILogger<Reposi
             var storageClass = await dbContext
                 .Set<StorageClass>()
                 .ProjectToType<GetStorageClassResponse>()
-                .FirstOrDefaultAsync(sc => sc.Id == request.Id, cancellationToken);
+                .FirstOrDefaultAsync(f => f.Name.Equals(request.Name), cancellationToken);
             if (storageClass is null) return ApiResponse.NotFound<GetStorageClassResponse>();
             return ApiResponse.Success(storageClass);
         }
@@ -84,4 +62,23 @@ public class StorageClassManager(IApplicationDbContext dbContext, ILogger<Reposi
             return ApiResponse.Error<GetStorageClassResponse>(e);
         }
     }
+
+    public async Task<ApiResponse<List<GetStorageClassListResponse>>> GetStorageClassListAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            var storageClasses = await dbContext
+                .Set<StorageClass>()
+                .ProjectToType<GetStorageClassListResponse>()
+                .ToListAsync(cancellationToken);
+
+            return ApiResponse.Success(storageClasses);
+        }
+        catch (Exception e)
+        {
+            logger.LogError(e, e.Message);
+            return ApiResponse.Error<List<GetStorageClassListResponse>>(e);
+        }
+    }
+
 }

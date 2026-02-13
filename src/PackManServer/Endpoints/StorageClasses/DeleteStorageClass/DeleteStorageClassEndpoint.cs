@@ -1,4 +1,4 @@
-﻿using PackManCore.ViewModels.StorageClasses.DeleteStorageClass;
+using PackManCore.ViewModels.StorageClasses.DeleteStorageClass;
 
 namespace PackManServer.Endpoints.StorageClasses.DeleteStorageClass;
 
@@ -6,7 +6,7 @@ public class DeleteStorageClassEndpoint : Endpoint<DeleteStorageClassRequest, Ap
 {
     public override void Configure()
     {
-        Delete("/{Id}");
+        Delete("/{Name}");
         Group<StorageClassesGroup>();
     }
 

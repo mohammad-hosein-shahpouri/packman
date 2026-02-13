@@ -1,4 +1,4 @@
-﻿using PackManCore.ViewModels.StorageClasses.GetStorageClass;
+using PackManCore.ViewModels.StorageClasses.GetStorageClass;
 
 namespace PackManServer.Endpoints.StorageClasses.GetStorageClass;
 
@@ -6,7 +6,7 @@ public class GetStorageClassEndpoint : Endpoint<GetStorageClassRequest, ApiRespo
 {
     public override void Configure()
     {
-        Get("/{Id}");
+        Get("/{Name}");
         Group<StorageClassesGroup>();
     }
 

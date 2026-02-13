@@ -77,6 +77,9 @@ public class SocketCommunicator
         using var client = new HttpClient(socketHandler);
         try
         {
+            if (Globals.IsAuthenticated)
+                client.DefaultRequestHeaders.Add("Authorization", Globals.AuthenticationToken);
+
             var response = await client.PostAsJsonAsync($"{baseUrl}{path}", body);
             var responseJson = await response.Content.ReadAsStringAsync();
             var responseData = JsonSerializer.Deserialize<ApiResponse<TResponse?>>(responseJson, serializerOptions);

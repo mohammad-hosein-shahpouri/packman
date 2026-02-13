@@ -1,3 +1,5 @@
+using PackManCore.ViewModels.Repositories.CreateRepository;
+
 namespace PackManCtl.Commands;
 
 internal class RepositoryCommands : BaseCommand
@@ -7,12 +9,7 @@ internal class RepositoryCommands : BaseCommand
         switch (commands[1])
         {
             case "create":
-                if (commands.Length < 3)
-                {
-                    Console.WriteLine("Usage: repository create <repository-name>");
-                    return;
-                }
-                CreateRepository(commands[2]);
+                await CreateRepository();
                 break;
 
             default:
@@ -22,9 +19,52 @@ internal class RepositoryCommands : BaseCommand
     }
 
 
-    public void CreateRepository(string repositoryName)
+    public async Task CreateRepository()
     {
-        Console.WriteLine($"Creating repository {repositoryName}");
+        string? name;
+        do
+        {
+            Console.Write("Name (Like debian,ubuntu,docker): ");
+            name = Console.ReadLine();
+        } while (string.IsNullOrWhiteSpace(name));
+
+        string? remoteUrl;
+        do
+        {
+            Console.Write("Remote URL (Like http://deb.debian.org/debian): ");
+            remoteUrl = Console.ReadLine();
+        } while (string.IsNullOrWhiteSpace(remoteUrl));
+
+        string? storageClass;
+        do
+        {
+            Console.Write("Storage Class (Like default): ");
+            storageClass = Console.ReadLine();
+        } while (string.IsNullOrWhiteSpace(storageClass));
+
+
+        bool isPublic = false;
+        Console.Write("Is public [N/y]: ");
+        var publicityAcceptance = Console.ReadLine() ?? "";
+        if (publicityAcceptance.Equals("y", StringComparison.OrdinalIgnoreCase) ||
+            publicityAcceptance.Equals("yes", StringComparison.OrdinalIgnoreCase))
+            isPublic = true;
+
+        var requestBody = new CreateRepositoryRequest()
+        {
+            Name = name,
+            RemoteUrl = remoteUrl!,
+            IsPublic = isPublic,
+            StorageClass = storageClass,
+        };
+
+        var response = await new SocketCommunicator()
+            .SendPostAsync<CreateRepositoryRequest, Guid>("/api/Repositories", requestBody);
+        if (response.Succeeded)
+            Console.WriteLine("Done.");
+        else foreach (var message in response.Messages)
+            Console.WriteLine(message);
+
     }
 
 }

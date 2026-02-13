@@ -1,4 +1,4 @@
-﻿namespace PackManCore.ViewModels.Repositories.CreateRepository;
+namespace PackManCore.ViewModels.Repositories.CreateRepository;
 
 public record CreateRepositoryRequest : IRegister
 {
@@ -7,7 +7,8 @@ public record CreateRepositoryRequest : IRegister
 
     public bool IsFlat { get; set; }
     public bool IsPublic { get; set; }
-    public Guid StorageClassId { get; set; }
+    [AdaptIgnore]
+    public required string StorageClass { get; set; }
     public IEnumerable<string> Distributions { get; set; } = [];
 
     public void Register(TypeAdapterConfig config)

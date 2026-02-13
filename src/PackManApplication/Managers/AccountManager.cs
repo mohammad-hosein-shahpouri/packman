@@ -43,7 +43,7 @@ public class AccountManager(IApplicationDbContext dbContext,
             var response = new LoginResponse
             {
                 Token = token,
-                ValidUntil = DateTime.UtcNow.AddHours(1)
+                ValidUntil = DateTime.UtcNow.AddDays(31)
             };
 
             return ApiResponse.Success(response);

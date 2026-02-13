@@ -1,4 +1,5 @@
 using PackManCore.Common.Models;
+using PackManCore.Constants;
 using PackManCore.ViewModels.Repositories.CreateRepository;
 using PackManCore.ViewModels.Repositories.DeleteRepository;
 using PackManCore.ViewModels.Repositories.GetArtifactTree;
@@ -17,7 +18,18 @@ public class RepositoryManager(IApplicationDbContext dbContext, ILogger<Reposito
         {
             var repository = request.Adapt<Repository>();
 
-            await dbContext.Set<Repository>().AddAsync(repository, cancellationToken);
+            var storageClass = await dbContext.Set<StorageClass>()
+                .Where(w => w.Name == request.StorageClass)
+                .Select(s => new { s.Id })
+                .FirstOrDefaultAsync(cancellationToken);
+
+            if (storageClass is null)
+                return ApiResponse.InvalidData<Guid>(string.Format(ErrorMessages.IS_INVALID, nameof(request.StorageClass)));
+
+            repository.StorageClassId = storageClass.Id;
+
+            await dbContext.Set<Repository>()
+                .AddAsync(repository, cancellationToken);
 
             await dbContext.SaveChangesAsync(cancellationToken);
 

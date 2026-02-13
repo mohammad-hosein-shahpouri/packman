@@ -4,7 +4,7 @@ public static class ErrorMessages
 {
     public const string IS_REQUIRED = "{0} is required";
     public const string ALREADY_EXISTS = "{0} already exists";
-    public const string INVALID = "{0} is invalid";
+    public const string IS_INVALID = "{0} is invalid";
 
 
     public const string SHOULD_BE_LESS_THAN = "{0} should be less than {1}";

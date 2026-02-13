@@ -91,4 +91,27 @@ public class SocketCommunicator
             throw;
         }
     }
+
+    public async Task<ApiResponse> SendDeleteAsync(string path)
+       => await SendDeleteAsync<object>(baseUrl, path);
+
+    public async Task<ApiResponse<TResponse>> SendDeleteAsync<TResponse>(string baseUrl, string path)
+    {
+        using var client = new HttpClient(socketHandler);
+        try
+        {
+            if (Globals.IsAuthenticated)
+                client.DefaultRequestHeaders.Add("Authorization", Globals.AuthenticationToken);
+
+            var response = await client.DeleteAsync($"{baseUrl}{path}");
+            var responseJson = await response.Content.ReadAsStringAsync();
+            var responseData = JsonSerializer.Deserialize<ApiResponse<TResponse?>>(responseJson, serializerOptions);
+            return responseData!;
+
+        }
+        catch (Exception)
+        {
+            throw;
+        }
+    }
 }

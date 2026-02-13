@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using System.Text.Json.Serialization;
 using AspNetCore.SpaServices.ViteDevelopmentServer;
 using AspNetCore.SpaServices.ViteDevelopmentServer.Enums;
@@ -14,11 +15,33 @@ builder.Configuration.AddYamlFile(ConfigFilePath, optional: false, reloadOnChang
 
 builder.Services
     .AddHostedService<FirstTimeInitializationWorker>();
-//.AddHostedService<UnixSockListener>();
 
 builder.Services
     .AddPackManCore(builder.Configuration)
     .AddPackManApplication(builder.Configuration);
+
+
+builder.WebHost.ConfigureKestrel(serverOptions =>
+{
+    serverOptions.ListenAnyIP(8080);
+
+    serverOptions.ListenAnyIP(8443, listenOptions =>
+    {
+        // This tells Kestrel to use the default developer certificate
+        // or the certificate defined in your configuration/environment.
+        listenOptions.UseHttps();
+    });
+
+    if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
+    {
+        string socketPath = "/tmp/packman.sock";
+
+        if (File.Exists(socketPath)) File.Delete(socketPath);
+
+        serverOptions.ListenUnixSocket(socketPath);
+        Console.WriteLine($"[Linux] Configured Unix Socket at {socketPath}");
+    }
+});
 
 builder.Services.AddHttpContextAccessor();
 

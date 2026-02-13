@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
@@ -75,6 +76,17 @@ public static class ConfigureServices
                     context.Token = context.Request.Headers.Authorization;
                     return Task.CompletedTask;
                 },
+
+                OnChallenge = async context =>
+                {
+                    context.HandleResponse();
+
+                    context.Response.StatusCode = 401;
+                    context.Response.ContentType = "application/json";
+
+                    var payload = ApiResponse.Unauthorized();
+                    await context.Response.WriteAsJsonAsync(payload);
+                }
             };
         });
 

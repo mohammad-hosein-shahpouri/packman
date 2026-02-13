@@ -1,2 +1,45 @@
-﻿// See https://aka.ms/new-console-template for more information
-Console.WriteLine("Hello, World!");
+using System.Text.Json;
+using PackManCore.ViewModels.Accounts.Login;
+using PackManCtl;
+using PackManCtl.Commands;
+
+try
+{
+    if (!Directory.Exists($"{Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)}/.packman"))
+        Directory.CreateDirectory($"{Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)}/.packman");
+
+    await CheckAuthentication();
+
+    var flags = args.Where(w => w.StartsWith("--"));
+    var commands = args.Where(w => !w.StartsWith("--")).ToArray();
+
+    Flags.Parse(flags);
+
+    switch (commands[0])
+    {
+        case "repository":
+            await new RepositoryCommands().HandleAsync(commands);
+            break;
+        case "auth":
+            await new AuthCommands().HandleAsync(commands);
+            break;
+        default:
+            break;
+    }
+}
+catch (Exception)
+{
+    throw;
+}
+
+static async Task CheckAuthentication()
+{
+    var authFilePath = $"{Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)}/.packman/auth";
+    if (!File.Exists(authFilePath))
+        return;
+
+    var authJson = await File.ReadAllTextAsync(authFilePath);
+    var authData = JsonSerializer.Deserialize<LoginResponse>(authJson)!;
+    if (authData.ValidUntil > DateTime.UtcNow)
+        Globals.AuthenticationToken = authData?.Token;
+}

@@ -1,4 +1,4 @@
-﻿using FluentValidation.Results;
+using FluentValidation.Results;
 
 namespace PackManCore.Common;
 
@@ -15,6 +15,23 @@ public class ApiResponse
     public int HttpStatusCode { get => (int)Status; }
 
     #region Methods
+
+    #region Unauthorized
+
+    public static ApiResponse Unauthorized() => new()
+    {
+        Status = EnumApiResponseStatus.Unauthorized,
+        Messages = [EnumApiResponseStatus.Unauthorized.ToString()]
+    };
+
+    public static ApiResponse<T> Unauthorized<T>(T data) => new()
+    {
+        Status = EnumApiResponseStatus.Unauthorized,
+        Data = data,
+        Messages = [EnumApiResponseStatus.Unauthorized.ToString()]
+    };
+
+    #endregion Unauthorized
 
     #region Success
 

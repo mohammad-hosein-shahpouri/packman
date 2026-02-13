@@ -31,7 +31,7 @@ export function Router() {
                         <Route path={path} element={<Element />} key={index} />
                     )
                 }
-                <Route path={'/'} element={<Navigate to="/@/browse/repository" />} />
+                <Route path={'*'} element={<Navigate to="/browse/repository" />} />
             </Routes>
         </Fragment>
     )

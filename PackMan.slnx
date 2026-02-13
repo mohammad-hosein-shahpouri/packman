@@ -7,6 +7,7 @@
     <File Path="docker-bake.hcl" />
     <File Path="docker-compose.yaml" />
     <File Path="README.md" />
+    <File Path="trivy.yaml" />
   </Folder>
   <Folder Name="/Solution Items/examples/">
     <File Path="examples/packman.yaml" />

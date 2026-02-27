@@ -3,7 +3,7 @@ services:
     container_name: redis
     image: redis:8.2.2-bookworm
     command: ["redis-server", "--save", "60", "1", "--loglevel", "warning"]
-    ports:  
+    ports:
       - published: 6379
         target: 6379
     environment:
@@ -27,8 +27,8 @@ services:
     container_name: postgres
     image: postgres:17.6-trixie
     ports:
-      - published: 6379
-        target: 6379
+      - published: 5432
+        target: 5432
     environment:
       TZ: Asia/Tehran
       POSTGRES_DB: packman
@@ -58,13 +58,12 @@ services:
         target: 8443
     environment:
       TZ: Asia/Tehran
-      PACKMAN_RELOAD_ON_CONFIG_UPDATE: 'true'
-      PACKMAN_CONFIG_FILE_PATH: '/etc/packman/packman.yaml'
+      PACKMAN_RELOAD_ON_CONFIG_UPDATE: "true"
+      PACKMAN_CONFIG_FILE_PATH: "/etc/packman/packman.yaml"
     stdin_open: true
     restart: always
     tty: true
     volumes:
-  
       - D:/etc/packman/packman.yaml:/etc/packman/packman.yaml:ro
       - packman-data:/var/lib/packman/data
       - packman-logs:/var/log/packman

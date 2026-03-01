@@ -3,6 +3,7 @@ using PackManCore.ViewModels.Accounts.Login;
 using PackManCtl;
 using PackManCtl.Commands;
 
+Console.Write(RESET);
 try
 {
     if (!Directory.Exists($"{Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)}/.packman"))
@@ -18,10 +19,16 @@ try
     switch (commands[0])
     {
         case "repository":
-            await new RepositoryCommands().HandleAsync(commands);
+            await new RepositoryCommands()
+                .HandleAsync(commands);
             break;
         case "auth":
-            await new AuthCommands().HandleAsync(commands);
+            await new AuthCommands()
+                .HandleAsync(commands);
+            break;
+        case "storage":
+            await new StorageClassCommands()
+                .HandleAsync(commands);
             break;
         default:
             break;
@@ -31,7 +38,10 @@ catch (Exception)
 {
     throw;
 }
-
+finally
+{
+    Console.Write(RESET);
+}
 static async Task CheckAuthentication()
 {
     var authFilePath = $"{Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)}/.packman/auth";

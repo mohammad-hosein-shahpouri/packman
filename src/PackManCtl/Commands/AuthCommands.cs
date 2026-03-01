@@ -43,13 +43,13 @@ internal class AuthCommands : BaseCommand
         {
             Console.Write($"Password for user ({username}): ");
             var sb = new StringBuilder();
-            while (true)
+            do
             {
                 var key = Console.ReadKey(intercept: true);
                 if (key.Key == ConsoleKey.Enter) break;
                 if (key.Key == ConsoleKey.Backspace && sb.Length > 0) sb.Remove(sb.Length - 1, 1);
                 else if (!char.IsControl(key.KeyChar)) sb.Append(key.KeyChar);
-            }
+            } while (true);
             Console.WriteLine();
             password = sb.ToString();
         }

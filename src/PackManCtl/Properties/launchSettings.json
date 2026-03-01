@@ -1,7 +1,8 @@
 {
   "profiles": {
     "PackManCtl": {
-      "commandName": "Project"
+      "commandName": "Project",
+      "commandLineArgs": "repository help"
     },
     "WSL": {
       "commandName": "WSL2",

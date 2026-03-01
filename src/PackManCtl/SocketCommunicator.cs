@@ -1,4 +1,6 @@
 using System.Net.Http.Json;
+using System.Net.Sockets;
+using System.Runtime.InteropServices;
 using System.Text.Json;
 using PackManCore.Common;
 
@@ -15,25 +17,32 @@ public class SocketCommunicator
         {
             PropertyNameCaseInsensitive = true,
         };
-        socketHandler = new SocketsHttpHandler
-        {
-            //ConnectCallback = async (context, cancellationToken) =>
-            //{
-            //    var endpoint = new UnixDomainSocketEndPoint(Flags.SocketPath);
-            //    var socket = new Socket(AddressFamily.Unix, SocketType.Stream, ProtocolType.Unspecified);
 
-            //    try
-            //    {
-            //        await socket.ConnectAsync(endpoint, cancellationToken);
-            //        return new NetworkStream(socket, ownsSocket: true);
-            //    }
-            //    catch
-            //    {
-            //        socket.Dispose();
-            //        throw;
-            //    }
-            //}
-        };
+        if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
+        {
+
+            socketHandler = new SocketsHttpHandler
+            {
+                ConnectCallback = async (context, cancellationToken) =>
+                {
+                    var endpoint = new UnixDomainSocketEndPoint(Flags.SocketPath);
+                    var socket = new Socket(AddressFamily.Unix, SocketType.Stream, ProtocolType.Unspecified);
+
+                    try
+                    {
+                        await socket.ConnectAsync(endpoint, cancellationToken);
+                        return new NetworkStream(socket, ownsSocket: true);
+                    }
+                    catch
+                    {
+                        socket.Dispose();
+                        throw;
+                    }
+                }
+            };
+        }
+        else
+            socketHandler = new SocketsHttpHandler();
     }
 
     /// <summary>

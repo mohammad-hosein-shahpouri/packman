@@ -1,8 +1,8 @@
-﻿namespace PackManServer.Endpoints.StorageClasses;
+namespace PackManServer.Endpoints.StorageClasses;
 
 public class StorageClassesGroup : Group
 {
-    private const string GroupName = "StorageClasss";
+    private const string GroupName = "StorageClass";
 
     /// <summary>
     /// the constructor

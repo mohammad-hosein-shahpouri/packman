@@ -1,3 +1,4 @@
+using System.Text;
 using ConsoleTables;
 using PackManCore.ViewModels.Repositories.CreateRepository;
 using PackManCore.ViewModels.Repositories.GetRepositoryList;
@@ -11,7 +12,7 @@ internal class RepositoryCommands : BaseCommand
         switch (commands[1])
         {
             case "create":
-                await CreateRepository();
+                await CreateRepositoryAsync();
                 break;
 
             case "delete" or "rm":
@@ -20,20 +21,25 @@ internal class RepositoryCommands : BaseCommand
                     Console.WriteLine("Usage: repository [delete | rm] <name>");
                     return;
                 }
-                await DeleteRepository(commands[2].Trim());
+                await DeleteRepositoryAsync(commands[2].Trim());
                 break;
 
             case "list" or "ls":
-                await ListRepositories();
+                await ListRepositoriesAsync();
+                break;
+
+            case "help":
+                ShowHelp();
                 break;
 
             default:
-                Console.WriteLine($"Unknown repository command: {commands[1]}");
+                Console.WriteLine($"{ForegroundColors.RED}Unknown repository command:{ForegroundColors.YELLOW} {commands[1]}{RESET}");
+                Console.WriteLine($"Please try {ForegroundColors.CYAN}packman repository help{RESET}");
                 break;
         }
     }
 
-    public async Task CreateRepository()
+    public async Task CreateRepositoryAsync()
     {
         string? name;
         do
@@ -80,7 +86,7 @@ internal class RepositoryCommands : BaseCommand
             Console.WriteLine(message);
     }
 
-    public async Task DeleteRepository(string repositoryName)
+    public async Task DeleteRepositoryAsync(string repositoryName)
     {
         var response = await new SocketCommunicator()
             .SendDeleteAsync($"/api/Repositories/{repositoryName}");
@@ -90,7 +96,7 @@ internal class RepositoryCommands : BaseCommand
             Console.WriteLine(message);
     }
 
-    public async Task ListRepositories()
+    public async Task ListRepositoriesAsync()
     {
         var response = await new SocketCommunicator()
             .SendGetAsync<List<GetRepositoryListResponse>>($"/api/Repositories");
@@ -106,5 +112,20 @@ internal class RepositoryCommands : BaseCommand
         }
         else foreach (var message in response.Messages)
             Console.WriteLine(message);
+    }
+
+
+    public void ShowHelp()
+    {
+        var sb = new StringBuilder();
+        sb.AppendLine($"Repository Commands:");
+
+        sb.AppendLine($"\trepository {ForegroundColors.GREEN}create{RESET}\t- Create a new repository");
+        sb.AppendLine($"\trepository {ForegroundColors.RED}delete{RESET}\t- Delete a repository");
+        sb.AppendLine($"\trepository {ForegroundColors.YELLOW}list{RESET}\t\t- List all repositories");
+        sb.AppendLine($"\trepository {ForegroundColors.BLUE}get {ForegroundColors.CYAN}[NAME]{RESET}\t- Describes a repository");
+        sb.AppendLine($"\trepository {RESET}help\t\t- Show this help message");
+
+        Console.WriteLine(sb.ToString());
     }
 }

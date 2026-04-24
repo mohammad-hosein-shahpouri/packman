@@ -20,6 +20,7 @@
     </ItemGroup>
 
     <ItemGroup>
+        <ProjectReference Include="..\PackMan.Infrastructure\Packman.Infrastructure.csproj" />
         <ProjectReference Include="..\PackManApplication\PackManApplication.csproj" />
     </ItemGroup>
 

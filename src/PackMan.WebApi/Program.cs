@@ -33,7 +33,7 @@ builder.WebHost.ConfigureKestrel(serverOptions =>
 
     if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
     {
-        string socketPath = "/tmp/packman.sock";
+        string socketPath = "/run/packman.sock";
 
         if (File.Exists(socketPath)) File.Delete(socketPath);
 

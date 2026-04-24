@@ -13,10 +13,11 @@
     <File Path="examples/packman.yaml" />
   </Folder>
   <Folder Name="/Src/">
-    <Project Path="src/PackManApplication/PackManApplication.csproj" />
-    <Project Path="src/PackManCore/PackManCore.csproj" />
-    <Project Path="src/PackManCtl/PackManCtl.csproj" />
-    <Project Path="src/PackManServer/PackManServer.csproj" />
+    <Project Path="src/PackMan.Infrastructure/Packman.Infrastructure.csproj" />
+    <Project Path="src/PackMan.Application/PackMan.Application.csproj" />
+    <Project Path="src/PackMan.Domain/PackMan.Domain.csproj" />
+    <Project Path="src/PackMan.Control/PackMan.Control.csproj" />
+    <Project Path="src/PackMan.WebApi/PackMan.WebApi.csproj" />
   </Folder>
   <Folder Name="/Tests/">
     <Project Path="tests/PackMan.IntegrationTest/PackMan.IntegrationTest.csproj" />

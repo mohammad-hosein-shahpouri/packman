@@ -14,7 +14,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\PackManCore\PackManCore.csproj" />
+    <ProjectReference Include="..\PackMan.Domain\PackMan.Domain.csproj" />
   </ItemGroup>
 
 </Project>

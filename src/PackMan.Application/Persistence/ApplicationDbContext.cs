@@ -22,7 +22,7 @@ public class ApplicationDbContext : IdentityDbContext<User, Role, Guid, UserClai
     {
         base.OnModelCreating(modelBuilder);
 
-        var domainAssembly = AppDomain.CurrentDomain.Load("PackManCore");
+        var domainAssembly = AppDomain.CurrentDomain.Load("PackMan.Domain");
         modelBuilder.ApplyConfigurationsFromAssembly(domainAssembly);
         modelBuilder.ApplyConfiguration(new User());
         modelBuilder.ApplyConfiguration(new Role());

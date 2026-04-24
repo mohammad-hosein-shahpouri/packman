@@ -1,4 +1,4 @@
-﻿namespace PackManApplication.Services;
+namespace PackMan.Application.Services;
 
 public class CacheService(IDatabase cacheDb) : ICacheService
 {

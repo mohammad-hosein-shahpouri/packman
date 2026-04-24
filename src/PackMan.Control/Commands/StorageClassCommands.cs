@@ -1,7 +1,7 @@
 using ConsoleTables;
-using PackManCore.ViewModels.StorageClasses.GetStorageClassList;
+using PackMan.Domain.ViewModels.StorageClasses.GetStorageClassList;
 
-namespace PackManCtl.Commands;
+namespace PackMan.Control.Commands;
 
 internal class StorageClassCommands : BaseCommand
 {

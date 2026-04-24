@@ -1,4 +1,4 @@
-﻿namespace PackManCore.ViewModels.Repositories.GetRepository;
+namespace PackMan.Domain.ViewModels.Repositories.GetRepository;
 
 public record GetRepositoryResponse
 {

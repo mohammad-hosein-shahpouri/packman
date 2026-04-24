@@ -1,7 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore.ChangeTracking;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 
-namespace PackManCore.Interfaces;
+namespace PackMan.Domain.Interfaces;
 
 public interface IApplicationDbContext : IDisposable
 {

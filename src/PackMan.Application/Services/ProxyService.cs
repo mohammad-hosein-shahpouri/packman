@@ -2,10 +2,10 @@ using System.Net;
 using Amazon;
 using Amazon.S3;
 using Carbon.Storage;
-using PackManCore.Common.Models;
-using PackManCore.Enums;
+using PackMan.Domain.Common.Models;
+using PackMan.Domain.Enums;
 
-namespace PackManApplication.Services;
+namespace PackMan.Application.Services;
 
 public class ProxyService(IApplicationDbContext dbContext, IDatabase cacheDb) : IProxyService
 {

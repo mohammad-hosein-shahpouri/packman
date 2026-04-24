@@ -1,4 +1,4 @@
-namespace PackManCore.ViewModels.Download.GetArtifact;
+namespace PackMan.Domain.ViewModels.Download.GetArtifact;
 
 public record GetArtifactRequest
 {

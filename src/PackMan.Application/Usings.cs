@@ -1,11 +1,12 @@
-﻿global using System.Text.Json;
+global using System.Text.Json;
 global using Mapster;
 global using Microsoft.AspNetCore.Identity;
 global using Microsoft.EntityFrameworkCore;
 global using Microsoft.Extensions.Logging;
 global using Microsoft.Extensions.Options;
-global using PackManCore.Common;
-global using PackManCore.Entities;
-global using PackManCore.Interfaces;
+global using PackMan.Domain.Common;
+global using PackMan.Domain.Constants;
+global using PackMan.Domain.Entities;
+global using PackMan.Domain.Interfaces;
 global using StackExchange.Redis;
-global using static PackManCore.Utilities.EnvironmentHelper;
+global using static PackMan.Domain.Utilities.EnvironmentHelper;

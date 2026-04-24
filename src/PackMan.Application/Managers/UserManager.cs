@@ -1,9 +1,9 @@
-﻿using PackManCore.ViewModels.Users.CreateUser;
-using PackManCore.ViewModels.Users.DeleteUser;
-using PackManCore.ViewModels.Users.GetUser;
-using PackManCore.ViewModels.Users.GetUserList;
+using PackMan.Domain.ViewModels.Users.CreateUser;
+using PackMan.Domain.ViewModels.Users.DeleteUser;
+using PackMan.Domain.ViewModels.Users.GetUser;
+using PackMan.Domain.ViewModels.Users.GetUserList;
 
-namespace PackManApplication.Managers;
+namespace PackMan.Application.Managers;
 
 public class UserManager(IdentityErrorDescriber errors,
     ILookupNormalizer keyNormalizer,

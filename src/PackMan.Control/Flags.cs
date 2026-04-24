@@ -1,4 +1,4 @@
-namespace PackManCtl;
+namespace PackMan.Control;
 
 internal class Flags
 {

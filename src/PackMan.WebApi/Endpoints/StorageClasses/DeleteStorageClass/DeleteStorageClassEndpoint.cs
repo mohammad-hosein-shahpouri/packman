@@ -1,6 +1,6 @@
-using PackManCore.ViewModels.StorageClasses.DeleteStorageClass;
+using PackMan.Domain.ViewModels.StorageClasses.DeleteStorageClass;
 
-namespace PackManServer.Endpoints.StorageClasses.DeleteStorageClass;
+namespace PackMan.WebApi.Endpoints.StorageClasses.DeleteStorageClass;
 
 public class DeleteStorageClassEndpoint : Endpoint<DeleteStorageClassRequest, ApiResponse>
 {

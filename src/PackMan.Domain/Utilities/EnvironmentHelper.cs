@@ -1,4 +1,4 @@
-namespace PackManCore.Utilities;
+namespace PackMan.Domain.Utilities;
 
 public static class EnvironmentHelper
 {

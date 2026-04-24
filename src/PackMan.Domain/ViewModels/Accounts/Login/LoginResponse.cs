@@ -1,4 +1,4 @@
-﻿namespace PackManCore.ViewModels.Accounts.Login;
+namespace PackMan.Domain.ViewModels.Accounts.Login;
 
 public record LoginResponse
 {

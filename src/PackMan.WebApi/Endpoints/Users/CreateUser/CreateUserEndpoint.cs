@@ -1,6 +1,6 @@
-﻿using PackManCore.ViewModels.Users.CreateUser;
+using PackMan.Domain.ViewModels.Users.CreateUser;
 
-namespace PackManServer.Endpoints.Users.CreateUser;
+namespace PackMan.WebApi.Endpoints.Users.CreateUser;
 
 public class CreateUserEndpoint : Endpoint<CreateUserRequest, ApiResponse<Guid>>
 {

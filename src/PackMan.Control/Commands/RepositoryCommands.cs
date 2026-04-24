@@ -1,9 +1,9 @@
 using System.Text;
 using ConsoleTables;
-using PackManCore.ViewModels.Repositories.CreateRepository;
-using PackManCore.ViewModels.Repositories.GetRepositoryList;
+using PackMan.Domain.ViewModels.Repositories.CreateRepository;
+using PackMan.Domain.ViewModels.Repositories.GetRepositoryList;
 
-namespace PackManCtl.Commands;
+namespace PackMan.Control.Commands;
 
 internal class RepositoryCommands : BaseCommand
 {

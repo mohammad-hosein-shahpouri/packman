@@ -1,6 +1,6 @@
-﻿using PackManCore.ViewModels.Repositories.CreateRepository;
+using PackMan.Domain.ViewModels.Repositories.CreateRepository;
 
-namespace PackManServer.Endpoints.Repositories.CreateRepository;
+namespace PackMan.WebApi.Endpoints.Repositories.CreateRepository;
 
 public class CreateRepositoryEndpoint : Endpoint<CreateRepositoryRequest, ApiResponse<Guid>>
 {

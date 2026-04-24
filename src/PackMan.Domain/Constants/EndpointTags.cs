@@ -1,4 +1,4 @@
-﻿namespace PackManCore.Constants;
+namespace PackMan.Domain.Constants;
 
 public static class EndpointTags
 {

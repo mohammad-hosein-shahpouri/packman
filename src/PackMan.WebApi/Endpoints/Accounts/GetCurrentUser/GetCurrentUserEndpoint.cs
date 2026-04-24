@@ -1,6 +1,6 @@
-﻿using PackManCore.ViewModels.Accounts.GetCurrentUser;
+using PackMan.Domain.ViewModels.Accounts.GetCurrentUser;
 
-namespace PackManServer.Endpoints.Accounts.GetCurrentUser;
+namespace PackMan.WebApi.Endpoints.Accounts.GetCurrentUser;
 
 public class GetCurrentUserEndpoint : EndpointWithoutRequest<ApiResponse<GetCurrentUserResponse>>
 {

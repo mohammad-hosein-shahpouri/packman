@@ -1,4 +1,4 @@
-﻿namespace PackManCore.Entities;
+namespace PackMan.Domain.Entities;
 
 public class User : IdentityUser<Guid>, IEntityTypeConfiguration<User>
 {

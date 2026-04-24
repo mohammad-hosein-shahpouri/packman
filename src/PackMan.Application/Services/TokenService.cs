@@ -1,13 +1,13 @@
-﻿using System.IdentityModel.Tokens.Jwt;
+using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 using Microsoft.IdentityModel.Tokens;
 
-namespace PackManApplication.Services;
+namespace PackMan.Application.Services;
 
-public class TokenService(IOptions<PackManCore.Options.TokenOptions> options) : ITokenService
+public class TokenService(IOptions<Domain.Options.TokenOptions> options) : ITokenService
 {
-    private readonly PackManCore.Options.TokenOptions options = options.Value;
+    private readonly Domain.Options.TokenOptions options = options.Value;
 
     public string GenerateJwtToken(User user)
     {

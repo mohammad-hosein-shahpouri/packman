@@ -1,9 +1,9 @@
 using System.Text;
 using System.Text.Json;
-using PackManCore.ViewModels.Accounts.GetCurrentUser;
-using PackManCore.ViewModels.Accounts.Login;
+using PackMan.Domain.ViewModels.Accounts.GetCurrentUser;
+using PackMan.Domain.ViewModels.Accounts.Login;
 
-namespace PackManCtl.Commands;
+namespace PackMan.Control.Commands;
 
 internal class AuthCommands : BaseCommand
 {

@@ -1,6 +1,7 @@
-using PackManCore.ViewModels.Repositories.DeleteRepository;
+using PackMan.Domain.Common;
+using PackMan.Domain.ViewModels.Repositories.DeleteRepository;
 
-namespace PackManServer.Endpoints.Repositories.DeleteRepository;
+namespace PackMan.WebApi.Endpoints.Repositories.DeleteRepository;
 
 public class DeleteRepositoryEndpoint : Endpoint<DeleteRepositoryRequest, ApiResponse>
 {

@@ -1,4 +1,4 @@
-namespace PackManCore.ViewModels.Repositories.DeleteRepository;
+namespace PackMan.Domain.ViewModels.Repositories.DeleteRepository;
 
 public record DeleteRepositoryRequest
 {

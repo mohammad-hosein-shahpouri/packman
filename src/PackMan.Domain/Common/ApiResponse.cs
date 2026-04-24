@@ -1,6 +1,6 @@
 using FluentValidation.Results;
 
-namespace PackManCore.Common;
+namespace PackMan.Domain.Common;
 
 public class ApiResponse
 {

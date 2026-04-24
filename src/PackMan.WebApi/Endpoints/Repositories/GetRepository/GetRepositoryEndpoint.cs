@@ -1,6 +1,6 @@
-using PackManCore.ViewModels.Repositories.GetRepository;
+using PackMan.Domain.ViewModels.Repositories.GetRepository;
 
-namespace PackManServer.Endpoints.Repositories.GetRepository;
+namespace PackMan.WebApi.Endpoints.Repositories.GetRepository;
 
 public class GetRepositoryEndpoint : Endpoint<GetRepositoryRequest, ApiResponse<GetRepositoryResponse>>
 {

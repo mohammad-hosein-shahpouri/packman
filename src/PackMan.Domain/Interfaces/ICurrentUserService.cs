@@ -1,4 +1,4 @@
-﻿namespace PackManCore.Interfaces;
+namespace PackMan.Domain.Interfaces;
 
 public interface ICurrentUserService
 {

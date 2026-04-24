@@ -1,8 +1,8 @@
-using PackManCore.Constants;
-using PackManCore.Utilities;
-using PackManCore.ViewModels.Download.GetArtifact;
+using PackMan.Domain.Constants;
+using PackMan.Domain.Utilities;
+using PackMan.Domain.ViewModels.Download.GetArtifact;
 
-namespace PackManServer.Endpoints.Artifacts.GetArtifact;
+namespace PackMan.WebApi.Endpoints.Download.GetArtifact;
 
 public class GetArtifactEndpoint : Endpoint<GetArtifactRequest>
 {

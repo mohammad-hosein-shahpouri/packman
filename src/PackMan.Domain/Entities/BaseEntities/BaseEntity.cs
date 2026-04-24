@@ -1,4 +1,4 @@
-namespace PackManCore.Entities.BaseEntities;
+namespace PackMan.Domain.Entities.BaseEntities;
 
 public abstract record BaseEntity
 {

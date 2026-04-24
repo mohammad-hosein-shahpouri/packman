@@ -1,4 +1,4 @@
-namespace PackManCore.ViewModels.Repositories.UpdateRepository;
+namespace PackMan.Domain.ViewModels.Repositories.UpdateRepository;
 
 public record UpdateRepositoryRequest : IRegister
 {

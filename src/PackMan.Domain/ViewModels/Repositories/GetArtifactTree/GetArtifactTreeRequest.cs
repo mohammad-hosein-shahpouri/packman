@@ -1,4 +1,4 @@
-namespace PackManCore.ViewModels.Repositories.GetArtifactTree;
+namespace PackMan.Domain.ViewModels.Repositories.GetArtifactTree;
 
 public record GetArtifactTreeRequest
 {

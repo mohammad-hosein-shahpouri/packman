@@ -1,4 +1,4 @@
-﻿namespace PackManServer.Endpoints.Users;
+namespace PackMan.WebApi.Endpoints.Users;
 
 public class UsersGroup : Group
 {

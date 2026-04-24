@@ -3,7 +3,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Npgsql;
 
-namespace PackManApplication.HealthChecks;
+namespace PackMan.Application.HealthChecks;
 
 public class PostgresHealthCheck(IConfiguration configuration, ILogger<PostgresHealthCheck> logger) : IHealthCheck
 {

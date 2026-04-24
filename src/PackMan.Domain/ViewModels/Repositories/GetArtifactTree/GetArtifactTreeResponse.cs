@@ -1,6 +1,6 @@
-using PackManCore.Common.Models;
+using PackMan.Domain.Common.Models;
 
-namespace PackManCore.ViewModels.Repositories.GetArtifactTree;
+namespace PackMan.Domain.ViewModels.Repositories.GetArtifactTree;
 
 public record GetArtifactTreeResponse
 {

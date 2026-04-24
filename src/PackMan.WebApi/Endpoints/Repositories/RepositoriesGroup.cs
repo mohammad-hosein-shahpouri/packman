@@ -1,4 +1,4 @@
-namespace PackManServer.Endpoints.Repositories;
+namespace PackMan.WebApi.Endpoints.Repositories;
 
 public class RepositoriesGroup : Group
 {

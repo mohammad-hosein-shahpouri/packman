@@ -1,8 +1,8 @@
-﻿using Microsoft.EntityFrameworkCore.Migrations;
+using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace PackManApplication.Migrations
+namespace PackMan.Application.Migrations
 {
     /// <inheritdoc />
     public partial class CacheValidityAdded : Migration

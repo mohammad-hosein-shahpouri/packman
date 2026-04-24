@@ -1,6 +1,6 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection;
 
-namespace PackManCore.Utilities;
+namespace PackMan.Domain.Utilities;
 
 public static class ServiceCollectionHelper
 {

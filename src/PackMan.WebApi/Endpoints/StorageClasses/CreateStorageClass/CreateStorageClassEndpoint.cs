@@ -1,6 +1,6 @@
-﻿using PackManCore.ViewModels.StorageClasses.CreateStorageClass;
+using PackMan.Domain.ViewModels.StorageClasses.CreateStorageClass;
 
-namespace PackManServer.Endpoints.StorageClasses.CreateStorageClass;
+namespace PackMan.WebApi.Endpoints.StorageClasses.CreateStorageClass;
 
 public class CreateStorageClassEndpoint : Endpoint<CreateStorageClassRequest, ApiResponse<Guid>>
 {

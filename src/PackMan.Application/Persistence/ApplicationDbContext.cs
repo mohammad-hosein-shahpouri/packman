@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
-using PackManApplication.Persistence.Generators;
-using Role = PackManCore.Entities.Role;
+using PackMan.Application.Persistence.Generators;
+using Role = PackMan.Domain.Entities.Role;
 
-namespace PackManApplication.Persistence;
+namespace PackMan.Application.Persistence;
 
 public class ApplicationDbContext : IdentityDbContext<User, Role, Guid, UserClaim, UserRole, IdentityUserLogin<Guid>, RoleClaim, IdentityUserToken<Guid>>, IApplicationDbContext
 {

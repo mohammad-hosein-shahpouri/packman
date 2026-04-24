@@ -1,6 +1,6 @@
-using PackManCore.ViewModels.Repositories.UpdateRepository;
+using PackMan.Domain.ViewModels.Repositories.UpdateRepository;
 
-namespace PackManServer.Endpoints.Repositories.UpdateRepository;
+namespace PackMan.WebApi.Endpoints.Repositories.UpdateRepository;
 
 public class UpdateRepositoryEndpoint : Endpoint<UpdateRepositoryRequest, ApiResponse>
 {

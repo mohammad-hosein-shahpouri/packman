@@ -1,4 +1,4 @@
-namespace PackManCore.ViewModels.Accounts.GetCurrentUser;
+namespace PackMan.Domain.ViewModels.Accounts.GetCurrentUser;
 
 public record GetCurrentUserResponse
 {

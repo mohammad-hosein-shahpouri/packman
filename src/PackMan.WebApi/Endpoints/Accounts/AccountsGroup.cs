@@ -1,4 +1,4 @@
-﻿namespace PackManServer.Endpoints.Accounts;
+namespace PackMan.WebApi.Endpoints.Accounts;
 
 public class AccountsGroup : Group
 {

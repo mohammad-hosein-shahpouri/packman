@@ -1,5 +1,5 @@
 using FluentAssertions;
-using PackManCore.Common.Models;
+using PackMan.Domain.Common.Models;
 
 namespace PackMan.UnitTest.FileTreeTests;
 

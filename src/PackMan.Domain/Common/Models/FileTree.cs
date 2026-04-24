@@ -1,4 +1,4 @@
-namespace PackManCore.Common.Models;
+namespace PackMan.Domain.Common.Models;
 
 public class FileTree
 {

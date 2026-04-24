@@ -1,4 +1,4 @@
-namespace PackManCore.ViewModels.StorageClasses.CreateStorageClass;
+namespace PackMan.Domain.ViewModels.StorageClasses.CreateStorageClass;
 
 public class CreateStorageClassRequestValidator : Validator<CreateStorageClassRequest>
 {

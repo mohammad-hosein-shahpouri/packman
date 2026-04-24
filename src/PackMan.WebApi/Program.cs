@@ -2,10 +2,10 @@ using System.Runtime.InteropServices;
 using System.Text.Json.Serialization;
 using AspNetCore.SpaServices.ViteDevelopmentServer;
 using FastEndpoints.Swagger;
-using PackManApplication;
-using PackManCore;
-using PackManCore.Constants;
-using PackManServer.Workers;
+using PackMan.Application;
+using PackMan.Domain;
+using PackMan.Domain.Constants;
+using PackMan.WebApi.Workers;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);

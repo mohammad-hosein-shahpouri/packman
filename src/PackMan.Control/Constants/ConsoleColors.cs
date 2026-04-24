@@ -1,6 +1,6 @@
-global using static PackManCtl.Constants.ConsoleColors;
+global using static PackMan.Control.Constants.ConsoleColors;
 
-namespace PackManCtl.Constants;
+namespace PackMan.Control.Constants;
 
 internal static class ConsoleColors
 {

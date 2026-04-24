@@ -1,4 +1,4 @@
-namespace PackManCtl.Commands;
+namespace PackMan.Control.Commands;
 
 internal abstract class BaseCommand
 {

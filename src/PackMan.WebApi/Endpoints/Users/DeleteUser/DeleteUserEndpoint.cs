@@ -1,6 +1,6 @@
-﻿using PackManCore.ViewModels.Users.DeleteUser;
+using PackMan.Domain.ViewModels.Users.DeleteUser;
 
-namespace PackManServer.Endpoints.Users.DeleteUser;
+namespace PackMan.WebApi.Endpoints.Users.DeleteUser;
 
 public class DeleteUserEndpoint : Endpoint<DeleteUserRequest, ApiResponse>
 {

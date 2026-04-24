@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.ValueGeneration;
 
-namespace PackManApplication.Persistence.Generators;
+namespace PackMan.Application.Persistence.Generators;
 
 public class GuidV7Generator : ValueGenerator<Guid>
 {

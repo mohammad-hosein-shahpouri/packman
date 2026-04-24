@@ -1,9 +1,8 @@
-﻿using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using TokenOptions = PackMan.Domain.Options.TokenOptions;
 
-using TokenOptions = PackManCore.Options.TokenOptions;
-
-namespace PackManCore;
+namespace PackMan.Domain;
 
 public static class ConfigureServices
 {

@@ -1,6 +1,4 @@
-﻿using PackManCore.Entities;
-
-namespace PackManCore.Interfaces;
+namespace PackMan.Domain.Interfaces;
 
 public interface ITokenService
 {

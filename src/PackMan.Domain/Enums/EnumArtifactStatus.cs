@@ -1,4 +1,4 @@
-﻿namespace PackManCore.Enums;
+namespace PackMan.Domain.Enums;
 
 public enum EnumArtifactStatus : byte
 {

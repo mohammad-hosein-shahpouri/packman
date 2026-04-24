@@ -2,9 +2,9 @@ using System.Net.Http.Json;
 using System.Net.Sockets;
 using System.Runtime.InteropServices;
 using System.Text.Json;
-using PackManCore.Common;
+using PackMan.Domain.Common;
 
-namespace PackManCtl;
+namespace PackMan.Control;
 
 public class SocketCommunicator
 {

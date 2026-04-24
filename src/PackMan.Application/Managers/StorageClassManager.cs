@@ -1,9 +1,9 @@
-using PackManCore.ViewModels.StorageClasses.CreateStorageClass;
-using PackManCore.ViewModels.StorageClasses.DeleteStorageClass;
-using PackManCore.ViewModels.StorageClasses.GetStorageClass;
-using PackManCore.ViewModels.StorageClasses.GetStorageClassList;
+using PackMan.Domain.ViewModels.StorageClasses.CreateStorageClass;
+using PackMan.Domain.ViewModels.StorageClasses.DeleteStorageClass;
+using PackMan.Domain.ViewModels.StorageClasses.GetStorageClass;
+using PackMan.Domain.ViewModels.StorageClasses.GetStorageClassList;
 
-namespace PackManApplication.Managers;
+namespace PackMan.Application.Managers;
 
 public class StorageClassManager(IApplicationDbContext dbContext, ILogger<RepositoryManager> logger) : IStorageClassManager
 {

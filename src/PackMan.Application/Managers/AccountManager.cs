@@ -1,7 +1,7 @@
-using PackManCore.ViewModels.Accounts.GetCurrentUser;
-using PackManCore.ViewModels.Accounts.Login;
+using PackMan.Domain.ViewModels.Accounts.GetCurrentUser;
+using PackMan.Domain.ViewModels.Accounts.Login;
 
-namespace PackManApplication.Managers;
+namespace PackMan.Application.Managers;
 
 public class AccountManager(IApplicationDbContext dbContext,
     IDatabase cacheDbContext,

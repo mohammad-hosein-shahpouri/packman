@@ -1,4 +1,4 @@
-namespace PackManCore.ViewModels.StorageClasses.DeleteStorageClass;
+namespace PackMan.Domain.ViewModels.StorageClasses.DeleteStorageClass;
 
 public record DeleteStorageClassRequest
 {

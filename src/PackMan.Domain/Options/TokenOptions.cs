@@ -1,6 +1,7 @@
-﻿namespace PackManCore.Options;
+namespace PackMan.Domain.Options;
 
-public record TokenOptions {
+public record TokenOptions
+{
     public const string PATH = "Authentication:Token";
 
     public string CompressionAlgorithm { get; set; } = default!;

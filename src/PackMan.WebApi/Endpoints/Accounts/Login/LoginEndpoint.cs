@@ -1,6 +1,6 @@
-﻿using PackManCore.ViewModels.Accounts.Login;
+using PackMan.Domain.ViewModels.Accounts.Login;
 
-namespace PackManServer.Endpoints.Accounts.Login;
+namespace PackMan.WebApi.Endpoints.Accounts.Login;
 
 public class LoginEndpoint : Endpoint<LoginRequest, ApiResponse<LoginResponse>>
 {

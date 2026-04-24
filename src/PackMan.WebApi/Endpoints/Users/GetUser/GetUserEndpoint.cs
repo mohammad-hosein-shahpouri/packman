@@ -1,6 +1,6 @@
-﻿using PackManCore.ViewModels.Users.GetUser;
+using PackMan.Domain.ViewModels.Users.GetUser;
 
-namespace PackManServer.Endpoints.Users.GetUser;
+namespace PackMan.WebApi.Endpoints.Users.GetUser;
 
 public class GetUserEndpoint : Endpoint<GetUserRequest, ApiResponse<GetUserResponse>>
 {

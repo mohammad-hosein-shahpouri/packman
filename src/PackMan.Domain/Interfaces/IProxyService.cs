@@ -1,6 +1,6 @@
-﻿using PackManCore.Common.Models;
+using PackMan.Domain.Common.Models;
 
-namespace PackManCore.Interfaces;
+namespace PackMan.Domain.Interfaces;
 
 public interface IProxyService
 {

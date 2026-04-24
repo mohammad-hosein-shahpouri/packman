@@ -1,6 +1,6 @@
-﻿using PackManCore.ViewModels.Users.UpdateUser;
+using PackMan.Domain.ViewModels.Users.UpdateUser;
 
-namespace PackManServer.Endpoints.Users.UpdateUser;
+namespace PackMan.WebApi.Endpoints.Users.UpdateUser;
 
 public class UpdateUserEndpoint : Endpoint<UpdateUserRequest, ApiResponse<Guid>>
 {

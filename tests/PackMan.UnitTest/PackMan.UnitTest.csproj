@@ -25,9 +25,10 @@
   </ItemGroup>
   
   <ItemGroup>
-    <ProjectReference Include="..\..\src\PackManApplication\PackManApplication.csproj" />
-    <ProjectReference Include="..\..\src\PackManCore\PackManCore.csproj" />
-    <ProjectReference Include="..\..\src\PackManServer\PackManServer.csproj" />
+    <ProjectReference Include="..\..\src\PackMan.Application\PackMan.Application.csproj" />
+    <ProjectReference Include="..\..\src\PackMan.Domain\PackMan.Domain.csproj" />
+    <ProjectReference Include="..\..\src\PackMan.Infrastructure\Packman.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\PackMan.WebApi\PackMan.WebApi.csproj" />
   </ItemGroup>
 
   <ItemGroup>

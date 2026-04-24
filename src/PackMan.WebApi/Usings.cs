@@ -1,4 +1,4 @@
-﻿global using FastEndpoints;
-global using PackManCore.Common;
-global using PackManCore.Interfaces;
-global using static PackManCore.Utilities.EnvironmentHelper;
+global using FastEndpoints;
+global using PackMan.Domain.Common;
+global using PackMan.Domain.Interfaces;
+global using static PackMan.Domain.Utilities.EnvironmentHelper;

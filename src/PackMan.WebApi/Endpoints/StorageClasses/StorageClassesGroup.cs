@@ -1,4 +1,4 @@
-namespace PackManServer.Endpoints.StorageClasses;
+namespace PackMan.WebApi.Endpoints.StorageClasses;
 
 public class StorageClassesGroup : Group
 {

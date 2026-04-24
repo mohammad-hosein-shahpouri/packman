@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
-using PackManCore.Entities;
-using PackManCore.Enums;
+using PackMan.Domain.Entities;
+using PackMan.Domain.Enums;
 
-namespace PackManServer.Workers;
+namespace PackMan.WebApi.Workers;
 
 public class FirstTimeInitializationWorker : BackgroundService
 {

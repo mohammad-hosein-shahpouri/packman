@@ -1,4 +1,4 @@
-﻿namespace PackManCore.ViewModels.Users.CreateUser;
+namespace PackMan.Domain.ViewModels.Users.CreateUser;
 
 public record CreateUserRequest
 {

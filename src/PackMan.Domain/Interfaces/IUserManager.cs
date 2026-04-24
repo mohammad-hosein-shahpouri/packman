@@ -1,10 +1,9 @@
-﻿using PackManCore.Common;
-using PackManCore.ViewModels.Users.CreateUser;
-using PackManCore.ViewModels.Users.DeleteUser;
-using PackManCore.ViewModels.Users.GetUser;
-using PackManCore.ViewModels.Users.GetUserList;
+using PackMan.Domain.ViewModels.Users.CreateUser;
+using PackMan.Domain.ViewModels.Users.DeleteUser;
+using PackMan.Domain.ViewModels.Users.GetUser;
+using PackMan.Domain.ViewModels.Users.GetUserList;
 
-namespace PackManCore.Interfaces;
+namespace PackMan.Domain.Interfaces;
 
 public interface IUserManager
 {

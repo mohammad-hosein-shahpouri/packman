@@ -1,4 +1,4 @@
-﻿namespace PackManCore.Common.Pagination;
+namespace PackMan.Domain.Common.Pagination;
 
 public class PaginationOutput<TOutput>
 {

@@ -1,6 +1,6 @@
-using PackManCore.ViewModels.StorageClasses.GetStorageClassList;
+using PackMan.Domain.ViewModels.StorageClasses.GetStorageClassList;
 
-namespace PackManServer.Endpoints.StorageClasses.GetStorageClassList;
+namespace PackMan.WebApi.Endpoints.StorageClasses.GetStorageClassList;
 
 public class GetStorageClassListEndpoint : EndpointWithoutRequest<ApiResponse<List<GetStorageClassListResponse>>>
 {

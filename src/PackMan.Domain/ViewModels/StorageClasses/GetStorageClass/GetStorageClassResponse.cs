@@ -1,4 +1,4 @@
-﻿namespace PackManCore.ViewModels.StorageClasses.GetStorageClass;
+namespace PackMan.Domain.ViewModels.StorageClasses.GetStorageClass;
 
 public record GetStorageClassResponse
 {

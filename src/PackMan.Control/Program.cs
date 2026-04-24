@@ -1,7 +1,7 @@
 using System.Text.Json;
-using PackManCore.ViewModels.Accounts.Login;
-using PackManCtl;
-using PackManCtl.Commands;
+using PackMan.Control;
+using PackMan.Control.Commands;
+using PackMan.Domain.ViewModels.Accounts.Login;
 
 Console.Write(RESET);
 try

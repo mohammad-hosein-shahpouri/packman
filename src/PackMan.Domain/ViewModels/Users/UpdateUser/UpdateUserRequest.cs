@@ -1,4 +1,4 @@
-﻿namespace PackManCore.ViewModels.Users.UpdateUser;
+namespace PackMan.Domain.ViewModels.Users.UpdateUser;
 
 public class UpdateUserRequest
 {

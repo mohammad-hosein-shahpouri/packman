@@ -1,6 +1,6 @@
-﻿using PackManCore.ViewModels.Users.GetUserList;
+using PackMan.Domain.ViewModels.Users.GetUserList;
 
-namespace PackManServer.Endpoints.Users.GetUserList;
+namespace PackMan.WebApi.Endpoints.Users.GetUserList;
 
 public class GetUserListEndpoint : EndpointWithoutRequest<ApiResponse<IEnumerable<GetUserListResponse>>>
 {

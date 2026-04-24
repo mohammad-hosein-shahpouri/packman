@@ -1,8 +1,7 @@
-﻿using PackManCore.Common;
-using PackManCore.ViewModels.Accounts.GetCurrentUser;
-using PackManCore.ViewModels.Accounts.Login;
+using PackMan.Domain.ViewModels.Accounts.GetCurrentUser;
+using PackMan.Domain.ViewModels.Accounts.Login;
 
-namespace PackManCore.Interfaces;
+namespace PackMan.Domain.Interfaces;
 
 public interface IAccountManager
 {

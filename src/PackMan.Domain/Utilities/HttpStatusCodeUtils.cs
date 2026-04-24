@@ -1,6 +1,6 @@
 using System.Net;
 
-namespace PackManCore.Utilities;
+namespace PackMan.Domain.Utilities;
 
 public static class HttpStatusCodeUtils
 {

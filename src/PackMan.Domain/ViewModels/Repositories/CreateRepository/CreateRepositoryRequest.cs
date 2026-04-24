@@ -1,4 +1,4 @@
-namespace PackManCore.ViewModels.Repositories.CreateRepository;
+namespace PackMan.Domain.ViewModels.Repositories.CreateRepository;
 
 public record CreateRepositoryRequest : IRegister
 {

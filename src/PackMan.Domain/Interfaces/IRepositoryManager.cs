@@ -1,12 +1,11 @@
-using PackManCore.Common;
-using PackManCore.ViewModels.Repositories.CreateRepository;
-using PackManCore.ViewModels.Repositories.DeleteRepository;
-using PackManCore.ViewModels.Repositories.GetArtifactTree;
-using PackManCore.ViewModels.Repositories.GetRepository;
-using PackManCore.ViewModels.Repositories.GetRepositoryList;
-using PackManCore.ViewModels.Repositories.UpdateRepository;
+using PackMan.Domain.ViewModels.Repositories.CreateRepository;
+using PackMan.Domain.ViewModels.Repositories.DeleteRepository;
+using PackMan.Domain.ViewModels.Repositories.GetArtifactTree;
+using PackMan.Domain.ViewModels.Repositories.GetRepository;
+using PackMan.Domain.ViewModels.Repositories.GetRepositoryList;
+using PackMan.Domain.ViewModels.Repositories.UpdateRepository;
 
-namespace PackManCore.Interfaces;
+namespace PackMan.Domain.Interfaces;
 
 public interface IRepositoryManager
 {

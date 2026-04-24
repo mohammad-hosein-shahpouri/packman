@@ -1,4 +1,4 @@
-﻿namespace PackManCore.ViewModels.StorageClasses.UpdateStorageClass;
+namespace PackMan.Domain.ViewModels.StorageClasses.UpdateStorageClass;
 
 public record UpdateStorageClassRequest
 {

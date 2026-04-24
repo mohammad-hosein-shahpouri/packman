@@ -1,5 +1,5 @@
-﻿namespace PackManCore.Entities.BaseEntities;
+namespace PackMan.Domain.Entities.BaseEntities;
 
-public record BaseAuditableEntity: BaseEntity
+public record BaseAuditableEntity : BaseEntity
 {
 }

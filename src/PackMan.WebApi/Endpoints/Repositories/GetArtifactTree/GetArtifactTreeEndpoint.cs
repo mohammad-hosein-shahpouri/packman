@@ -1,6 +1,6 @@
-using PackManCore.ViewModels.Repositories.GetArtifactTree;
+using PackMan.Domain.ViewModels.Repositories.GetArtifactTree;
 
-namespace PackManServer.Endpoints.Repositories.GetArtifactTree;
+namespace PackMan.WebApi.Endpoints.Repositories.GetArtifactTree;
 
 public class GetArtifactTreeEndpoint : Endpoint<GetArtifactTreeRequest, ApiResponse<GetArtifactTreeResponse>>
 {

@@ -5,18 +5,18 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
-using PackManApplication.HealthChecks;
-using PackManApplication.Managers;
-using PackManApplication.Persistence;
-using PackManApplication.Services;
+using PackMan.Application.HealthChecks;
+using PackMan.Application.Managers;
+using PackMan.Application.Persistence;
+using PackMan.Application.Services;
 
-namespace PackManApplication;
+namespace PackMan.Application;
 
 public static class ConfigureServices
 {
     public static IServiceCollection AddPackManApplication(this IServiceCollection services, IConfiguration configuration)
     {
-        services.AddIdentity<User, PackManCore.Entities.Role>(action =>
+        services.AddIdentity<User, Domain.Entities.Role>(action =>
         {
             var upper = "ABCDEFGHIJKLMNOPQRSTUVWZYZ";
             var lower = "abcdefghijklmnopqrstuvwxyz";

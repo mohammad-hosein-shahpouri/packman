@@ -1,6 +1,6 @@
-﻿using System.Net;
+using System.Net;
 
-namespace PackManCore.Common.Models;
+namespace PackMan.Domain.Common.Models;
 
 public record FetchResult
 {
